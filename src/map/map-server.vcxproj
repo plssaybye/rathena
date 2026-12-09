@@ -475,6 +475,58 @@
     <ClInclude Include="skills/archer/windwalker.hpp" />
     <ClInclude Include="skills/archer/winkofcharm.hpp" />
     <ClInclude Include="skills/custom/skill_factory_custom.hpp" />
+    <ClInclude Include="skills/druid/aerosync.hpp" />
+    <ClInclude Include="skills/druid/alphaclaw.hpp" />
+    <ClInclude Include="skills/druid/aroundflower.hpp" />
+    <ClInclude Include="skills/druid/chillingblast.hpp" />
+    <ClInclude Include="skills/druid/chopchop.hpp" />
+    <ClInclude Include="skills/druid/clawwave.hpp" />
+    <ClInclude Include="skills/druid/cruelbite.hpp" />
+    <ClInclude Include="skills/druid/cuttingwind.hpp" />
+    <ClInclude Include="skills/druid/doubleslash.hpp" />
+    <ClInclude Include="skills/druid/earthdrill.hpp" />
+    <ClInclude Include="skills/druid/earthflower.hpp" />
+    <ClInclude Include="skills/druid/earthstamp.hpp" />
+    <ClInclude Include="skills/druid/feathersprinkle.hpp" />
+    <ClInclude Include="skills/druid/feralclaw.hpp" />
+    <ClInclude Include="skills/druid/flickingtornado.hpp" />
+    <ClInclude Include="skills/druid/frenzyfang.hpp" />
+    <ClInclude Include="skills/druid/furiousstorm.hpp" />
+    <ClInclude Include="skills/druid/glacialmonolith.hpp" />
+    <ClInclude Include="skills/druid/glacialnova.hpp" />
+    <ClInclude Include="skills/druid/glacialshard.hpp" />
+    <ClInclude Include="skills/druid/glacialstomp.hpp" />
+    <ClInclude Include="skills/druid/gravityhole.hpp" />
+    <ClInclude Include="skills/druid/groundbloom.hpp" />
+    <ClInclude Include="skills/druid/hunger.hpp" />
+    <ClInclude Include="skills/druid/icecloud.hpp" />
+    <ClInclude Include="skills/druid/icepillar.hpp" />
+    <ClInclude Include="skills/druid/icesplash.hpp" />
+    <ClInclude Include="skills/druid/icetotem.hpp" />
+    <ClInclude Include="skills/druid/lowflight.hpp" />
+    <ClInclude Include="skills/druid/nastyslash.hpp" />
+    <ClInclude Include="skills/druid/natureprotection.hpp" />
+    <ClInclude Include="skills/druid/nomercyclaw.hpp" />
+    <ClInclude Include="skills/druid/pinionshot.hpp" />
+    <ClInclude Include="skills/druid/primalclaw.hpp" />
+    <ClInclude Include="skills/druid/pulseofmadness.hpp" />
+    <ClInclude Include="skills/druid/quillspear.hpp" />
+    <ClInclude Include="skills/druid/roaringcharge.hpp" />
+    <ClInclude Include="skills/druid/roaringpiercer.hpp" />
+    <ClInclude Include="skills/druid/savagelunge.hpp" />
+    <ClInclude Include="skills/druid/sharpengust.hpp" />
+    <ClInclude Include="skills/druid/sharpenhail.hpp" />
+    <ClInclude Include="skills/druid/shootingfeather.hpp" />
+    <ClInclude Include="skills/druid/skill_factory_druid.hpp" />
+    <ClInclude Include="skills/druid/solidstomp.hpp" />
+    <ClInclude Include="skills/druid/tempestflap.hpp" />
+    <ClInclude Include="skills/druid/terraharvest.hpp" />
+    <ClInclude Include="skills/druid/terrawave.hpp" />
+    <ClInclude Include="skills/druid/thunderingcall.hpp" />
+    <ClInclude Include="skills/druid/thunderingfocus.hpp" />
+    <ClInclude Include="skills/druid/thunderingorb.hpp" />
+    <ClInclude Include="skills/druid/typhoonwing.hpp" />
+    <ClInclude Include="skills/druid/windbomb.hpp" />
     <ClInclude Include="skills/elemental/ageofice.hpp" />
     <ClInclude Include="skills/elemental/aquaplay.hpp" />
     <ClInclude Include="skills/elemental/avalanche.hpp" />
@@ -1792,7 +1844,9 @@
     <ClCompile Include="skills/acolyte/silentium.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/acolyte/skill_factory_acolyte.cpp" />
+    <ClCompile Include="skills/acolyte/skill_factory_acolyte.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/acolyte/skynetblow.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -2123,7 +2177,9 @@
     <ClCompile Include="skills/archer/skidtrap.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/archer/skill_factory_archer.cpp" />
+    <ClCompile Include="skills/archer/skill_factory_archer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/archer/skilledspecialsinger.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -2220,7 +2276,165 @@
     <ClCompile Include="skills/archer/winkofcharm.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/custom/skill_factory_custom.cpp" />
+    <ClCompile Include="skills/custom/skill_factory_custom.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/aerosync.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/alphaclaw.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/aroundflower.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/chillingblast.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/chopchop.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/clawwave.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/cruelbite.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/cuttingwind.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/doubleslash.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/earthdrill.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/earthflower.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/earthstamp.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/feathersprinkle.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/feralclaw.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/flickingtornado.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/frenzyfang.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/furiousstorm.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/glacialmonolith.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/glacialnova.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/glacialshard.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/glacialstomp.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/gravityhole.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/groundbloom.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/hunger.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/icecloud.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/icepillar.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/icesplash.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/icetotem.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/lowflight.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/nastyslash.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/natureprotection.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/nomercyclaw.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/pinionshot.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/primalclaw.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/pulseofmadness.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/quillspear.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/roaringcharge.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/roaringpiercer.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/savagelunge.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/sharpengust.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/sharpenhail.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/shootingfeather.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/skill_factory_druid.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/solidstomp.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/tempestflap.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/terraharvest.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/terrawave.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/thunderingcall.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/thunderingfocus.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/thunderingorb.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/typhoonwing.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/druid/windbomb.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/elemental/ageofice.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -2317,7 +2531,9 @@
     <ClCompile Include="skills/elemental/rocklauncher.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/elemental/skill_factory_elemental.cpp" />
+    <ClCompile Include="skills/elemental/skill_factory_elemental.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/elemental/solidskin.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -2489,7 +2705,9 @@
     <ClCompile Include="skills/gunslinger/shatterstorm.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/gunslinger/skill_factory_gunslinger.cpp" />
+    <ClCompile Include="skills/gunslinger/skill_factory_gunslinger.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/gunslinger/slugshot.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -2649,7 +2867,9 @@
     <ClCompile Include="skills/homunculus/homunculus_xenoslasher.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/homunculus/skill_factory_homunculus.cpp" />
+    <ClCompile Include="skills/homunculus/skill_factory_homunculus.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/mage/activityburn.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -2950,7 +3170,9 @@
     <ClCompile Include="skills/mage/sightrasher.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/mage/skill_factory_mage.cpp" />
+    <ClCompile Include="skills/mage/skill_factory_mage.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/mage/soulexhale.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -3188,7 +3410,9 @@
     <ClCompile Include="skills/mercenary/mercenary_tender.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/mercenary/skill_factory_mercenary.cpp" />
+    <ClCompile Include="skills/mercenary/skill_factory_mercenary.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/merchant/abrbattlewarior.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -3432,7 +3656,9 @@
     <ClCompile Include="skills/merchant/selfdestruction.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/merchant/skill_factory_merchant.cpp" />
+    <ClCompile Include="skills/merchant/skill_factory_merchant.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/merchant/skill_vending.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -3667,7 +3893,9 @@
     <ClCompile Include="skills/ninja/shadowwarrior.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/ninja/skill_factory_ninja.cpp" />
+    <ClCompile Include="skills/ninja/skill_factory_ninja.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/ninja/soulcutter.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -3737,7 +3965,9 @@
     <ClCompile Include="skills/novice/shieldchainrush.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/novice/skill_factory_novice.cpp" />
+    <ClCompile Include="skills/novice/skill_factory_novice.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/novice/spiralpiercemax.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -4065,7 +4295,9 @@
     <ClCompile Include="skills/npc/silenceattack.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/npc/skill_factory_npc.cpp" />
+    <ClCompile Include="skills/npc/skill_factory_npc.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/npc/sleepattack.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -4315,7 +4547,9 @@
     <ClCompile Include="skills/other/sequoiadust.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/other/skill_factory_other.cpp" />
+    <ClCompile Include="skills/other/skill_factory_other.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/other/snowflip.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -4325,8 +4559,12 @@
     <ClCompile Include="skills/other/weaponenchantment.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/skill_factory.cpp" />
-    <ClCompile Include="skills/skill_impl.cpp" />
+    <ClCompile Include="skills/skill_factory.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="skills/skill_impl.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/summoner/bite.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -4420,7 +4658,9 @@
     <ClCompile Include="skills/summoner/silvervinestemspear.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/summoner/skill_factory_summoner.cpp" />
+    <ClCompile Include="skills/summoner/skill_factory_summoner.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/summoner/spiritofsavage.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -4634,7 +4874,9 @@
     <ClCompile Include="skills/swordman/shieldspell.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/swordman/skill_factory_swordman.cpp" />
+    <ClCompile Include="skills/swordman/skill_factory_swordman.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/swordman/smite.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -4812,7 +5054,9 @@
     <ClCompile Include="skills/taekwon/shadowssoul.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/taekwon/skill_factory_taekwon.cpp" />
+    <ClCompile Include="skills/taekwon/skill_factory_taekwon.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/taekwon/skymoon.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
@@ -5185,7 +5429,9 @@
     <ClCompile Include="skills/thief/sightlessmind.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="skills/thief/skill_factory_thief.cpp" />
+    <ClCompile Include="skills/thief/skill_factory_thief.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="skills/thief/snatch.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>

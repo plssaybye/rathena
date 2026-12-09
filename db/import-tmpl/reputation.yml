@@ -32,10 +32,3 @@
 Header:
   Type: REPUTATION_DB
   Version: 1
-
-  Body:
-  - Id: 5
-    Name: White Cat Clan
-    Variable: RepPointsWhiteCat
-    Minimum: -3000
-    Maximum: 3000

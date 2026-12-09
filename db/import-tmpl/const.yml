@@ -33,9 +33,3 @@
 Header:
   Type: CONSTANT_DB
   Version: 1
-  
-Body:
-  - Name: REPU_EP20
-    Value: 6
-  - Name: IG_ANNIV23_CARD_PACK
-    Value: 50000

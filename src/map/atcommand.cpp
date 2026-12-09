@@ -244,13 +244,6 @@ static const char* atcommand_help_string( const char* command ){
 	return info->help.c_str();
 }
 
-/// Normalize path separators so Windows-style paths work on all platforms.
-static void atcommand_normalize_npc_path(char* dst, const char* src, size_t size) {
-	safestrncpy(dst, src, size);
-	for (char* p = dst; *p; ++p)
-		if (*p == '\\')
-			*p = '/';
-}
 
 /*==========================================
  * @send (used for testing packet sends from the client)
@@ -5357,19 +5350,16 @@ ACMD_FUNC(loadnpc)
 		clif_displaymessage(fd, msg_txt(sd,1132)); // Please enter a script file name (usage: @loadnpc <file name>).
 		return -1;
 	}
-
-	char path[1024];
-	atcommand_normalize_npc_path(path, message, sizeof(path));
-
-	if (!npc_addsrcfile(path, true)) {
+	
+	if (!npc_addsrcfile(message, true)) {
 		clif_displaymessage(fd, msg_txt(sd,261)); // Script could not be loaded.
 		return -1;
 	}
 
 	npc_read_event_script();
 
-	ShowStatus( "NPC file '" CL_WHITE "%s" CL_RESET "' was loaded.\n", path );
-	npc_event_doall_path( script_config.init_event_name, path );
+	ShowStatus( "NPC file '" CL_WHITE "%s" CL_RESET "' was loaded.\n", message );
+	npc_event_doall_path( script_config.init_event_name, message );
 
 	clif_displaymessage(fd, msg_txt(sd,262)); // Script loaded.
 	return 0;
@@ -5406,21 +5396,18 @@ ACMD_FUNC(reloadnpcfile) {
 		return -1;
 	}
 
-	char path[1024];
-	atcommand_normalize_npc_path(path, message, sizeof(path));
-
-	if (npc_unloadfile(path))
+	if (npc_unloadfile(message))
 		clif_displaymessage(fd, msg_txt(sd,1386)); // File unloaded. Be aware that mapflags and monsters spawned directly are not removed.
 
-	if (!npc_addsrcfile(path, true)) {
+	if (!npc_addsrcfile(message, true)) {
 		clif_displaymessage(fd, msg_txt(sd,261)); // Script could not be loaded.
 		return -1;
 	}
 
 	npc_read_event_script();
 
-	ShowStatus( "NPC file '" CL_WHITE "%s" CL_RESET "' was reloaded.\n", path );
-	npc_event_doall_path( script_config.init_event_name, path );
+	ShowStatus( "NPC file '" CL_WHITE "%s" CL_RESET "' was reloaded.\n", message );
+	npc_event_doall_path( script_config.init_event_name, message );
 
 	clif_displaymessage(fd, msg_txt(sd,262)); // Script loaded.
 	return 0;
@@ -10371,18 +10358,12 @@ ACMD_FUNC(unloadnpcfile) {
 		return -1;
 	}
 
-	char path[1024];
-	atcommand_normalize_npc_path(path, message, sizeof(path));
-
-	if( npc_unloadfile(path) ) {
+	if( npc_unloadfile(message) )
 		clif_displaymessage(fd, msg_txt(sd,1386)); // File unloaded. Be aware that mapflags and monsters spawned directly are not removed.
-		ShowStatus( "NPC file '" CL_WHITE "%s" CL_RESET "' was unloaded.\n", path );
-	}
 	else {
 		clif_displaymessage(fd, msg_txt(sd,1387)); // File not found.
 		return -1;
 	}
-
 	return 0;
 }
 ACMD_FUNC(cart) {

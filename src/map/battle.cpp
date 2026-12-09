@@ -2538,27 +2538,22 @@ static int64 battle_calc_base_damage(block_list *src, struct status_data *status
 		if (atkmin > atkmax)
 			atkmin = atkmax;
 	} else { //PCs
-		if (flag&BDMG_MAGIC) {
-			atkmin = status->matk_min;
-			atkmax = status->matk_max;
-		} else {
-			atkmax = wa->atk;
-			type = (wa == &status->lhw)?EQI_HAND_L:EQI_HAND_R;
+		atkmax = wa->atk;
+		type = (wa == &status->lhw)?EQI_HAND_L:EQI_HAND_R;
 
-			if (!(flag&BDMG_CRIT) || (flag&BDMG_ARROW)) { //Normal attacks
-				atkmin = status->dex;
+		if (!(flag&BDMG_CRIT) || (flag&BDMG_ARROW)) { //Normal attacks
+			atkmin = status->dex;
 
-				if (sd->equip_index[type] >= 0 && sd->inventory_data[sd->equip_index[type]] != nullptr && sd->inventory_data[sd->equip_index[type]]->type == IT_WEAPON)
-					atkmin = atkmin*(80 + sd->inventory_data[sd->equip_index[type]]->weapon_level*20)/100;
+			if (sd->equip_index[type] >= 0 && sd->inventory_data[sd->equip_index[type]] && sd->inventory_data[sd->equip_index[type]]->type == IT_WEAPON)
+				atkmin = atkmin*(80 + sd->inventory_data[sd->equip_index[type]]->weapon_level*20)/100;
 
+			if (atkmin > atkmax)
+				atkmin = atkmax;
+
+			if(flag&BDMG_ARROW) { //Bows
+				atkmin = atkmin*atkmax/100;
 				if (atkmin > atkmax)
-					atkmin = atkmax;
-
-				if(flag&BDMG_ARROW) { //Bows
-					atkmin = atkmin*atkmax/100;
-					if (atkmin > atkmax)
-						atkmax = atkmin;
-				}
+					atkmax = atkmin;
 			}
 		}
 	}
@@ -2620,7 +2615,9 @@ static int64 battle_calc_base_damage(block_list *src, struct status_data *status
 	}
 
 	//Finally, add baseatk
-	if(!(flag&BDMG_MAGIC))
+	if(flag&BDMG_MAGIC)
+		damage += status->matk_min;
+	else
 		damage += status->batk;
 
 	if (sd)
@@ -2694,6 +2691,8 @@ static int32 battle_range_type(const block_list* src, const block_list* target, 
 		case SS_KUNAIKAITEN:
 		case SS_KUNAIKUSSETSU:
 		case SS_HITOUAKUMU:
+		case DR_FLICKING_TONADO:
+		case KR_FEATHER_SPRINKLE:
 			return BF_LONG;
 		case NJ_KIRIKAGE: // Cast range mimics NJ_SHADOWJUMP but damage is considered melee
 		case GC_CROSSIMPACT: // Cast range is 7 cells and player jumps to target but skill is considered melee
@@ -2709,6 +2708,10 @@ static int32 battle_range_type(const block_list* src, const block_list* target, 
 		case NPC_MAXPAIN_ATK:
 		case SS_SHIMIRU: // 11 cell cast range.
 		case SKE_STAR_LIGHT_KICK: // 7 cell cast range.
+		case DR_CRUEL_BITE:
+		case KR_CLAW_WAVE:
+		case AT_PRIMAL_CLAW:
+		case AT_SAVAGE_LUNGE:
 			return BF_SHORT;
 		case CD_EFFLIGO:	// Skill range is 2 but damage is melee with books and ranged with mace.
 		case CD_PETITIO: {
@@ -3145,6 +3148,30 @@ static bool is_attack_critical(struct Damage* wd, block_list *src, const block_l
 					return false;
 				}
 
+				break;
+			case AT_PRIMAL_CLAW:
+			case AT_FERAL_CLAW:
+			case AT_ALPHA_CLAW:
+			case AT_SAVAGE_LUNGE:
+			case AT_FRENZY_FANG:
+				if( sc == nullptr ){
+					return false;
+				}
+				if( !sc->hasSCE( SC_ALPHA_PHASE ) && !sc->hasSCE( SC_INSANE3 ) ){
+					return false;
+				}
+				break;
+
+			case AT_PINION_SHOT:
+			case AT_QUILL_SPEAR:
+			case AT_QUILL_SPEAR_S:
+			case AT_TEMPEST_FLAP:
+				if( sc == nullptr ){
+					return false;
+				}
+				if( !sc->hasSCE( SC_APEX_PHASE ) ){
+					return false;
+				}
 				break;
 		}
 		if(tsd && tsd->bonus.critical_def)
@@ -8803,7 +8830,6 @@ static const struct _battle_data {
 	{ "summoner_size",                      &battle_config.summoner_size,                   SZ_SMALL,                SZ_SMALL,               SZ_BIG,              },
 	{ "homunculus_autofeed_always",         &battle_config.homunculus_autofeed_always,      1,      0,      1,              },
 	{ "feature.attendance",                 &battle_config.feature_attendance,              1,      0,      1,              },
-	{ "feature.attendance_close",           &battle_config.feature_attendance_close,        0,      0,      1,              },
 	{ "feature.privateairship",             &battle_config.feature_privateairship,          1,      0,      1,              },
 	{ "rental_transaction",                 &battle_config.rental_transaction,              1,      0,      1,              },
 	{ "min_shop_buy",                       &battle_config.min_shop_buy,                    1,      0,      INT_MAX,        },
