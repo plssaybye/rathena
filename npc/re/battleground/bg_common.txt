@@ -27,3 +27,94 @@
 //============================================================
 
 morocc,145,82,3	duplicate(BatRecruit)	Maroll Battle Recruiter::BatRecruit8	728
+
+
+
+e_tower,78,112,4	script	OSC0007#ct_exchange	2_DROP_MACHINE,{
+	mes "[OSC0007]";
+	mes "It's a vending machine.";
+	next;
+	.@menu = select(
+		"Do not touch.",
+		"Sales Product (Armor)",
+		"Sales Product (Signet)",
+		"Meteorite Fragment Decomposition"
+	);
+
+	switch (.@menu) {
+	case 1:
+		close;
+
+	case 2:
+		close2;
+		callshop "ct_osc0007_armor",1;
+		end;
+
+	case 3:
+		close2;
+		callshop "ct_osc0007_signet",1;
+		end;
+
+	case 4:
+		callsub L_DecompositionMenu;
+		close;
+	}
+
+L_DecompositionMenu:
+	mes "[OSC0007]";
+	mes "Select a Meteorite Fragment to decompose.";
+	next;
+	.@d = select(
+		"Meteorite Fragment -> 40 Meteorite Dust",
+		"Power Meteorite Fragment -> 4 Power Meteorite Powder",
+		"Stamina Meteorite Fragment -> 4 Stamina Meteorite Powder",
+		"Concentration Meteorite Fragment -> 4 Concentration Meteorite Powder",
+		"Creative Meteorite Fragment -> 4 Creative Meteorite Powder",
+		"Spell Meteorite Fragment -> 4 Spell Meteorite Powder",
+		"Wisdom Meteorite Fragment -> 4 Wisdom Meteorite Powder",
+		"Cancel"
+	);
+
+	if (.@d == 8)
+		return;
+
+	// Item IDs are used here to avoid AegisName mismatch across item_db versions.
+	if (.@d == 1) {
+		.@src = 1000373; // Meteorite Fragment
+		.@dst = 1000372; // Meteorite Dust
+		.@amt = 40;
+	} else {
+		setarray .@src_id[0],1000442,1000443,1000444,1000445,1000446,1000447;
+		setarray .@dst_id[0],1000398,1000399,1000400,1000401,1000402,1000403;
+		.@src = .@src_id[.@d - 2];
+		.@dst = .@dst_id[.@d - 2];
+		.@amt = 4;
+	}
+
+	mes "[OSC0007]";
+	mes "Decompose:";
+	mes "^0000FF" + getitemname(.@src) + "^000000 x1";
+	mes "into:";
+	mes "^0000FF" + getitemname(.@dst) + "^000000 x" + .@amt;
+	next;
+	if (select("Proceed:Cancel") == 2)
+		return;
+
+	if (countitem(.@src) < 1) {
+		mes "[OSC0007]";
+		mes "You do not have the required item.";
+		return;
+	}
+
+	if (!checkweight(.@dst,.@amt)) {
+		mes "[OSC0007]";
+		mes "You are carrying too many items.";
+		return;
+	}
+
+	delitem .@src,1;
+	getitem .@dst,.@amt;
+	mes "[OSC0007]";
+	mes "Decomposition complete.";
+	return;
+}

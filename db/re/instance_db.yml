@@ -461,8 +461,8 @@ Body:
     Name: Constellation Tower
     Enter:
       Map: 1@ch_t
-      X: 48
-      Y: 183
+      X: 53
+      Y: 12
     AdditionalMaps:
        2@ch_t: true
        3@ch_t: true
@@ -566,6 +566,7 @@ Body:
       Y: 229
   - Id: 77
     Name: Airship Destruction
+    TimeLimit: 3600
     Enter:
       Map: 1@whl
       X: 32

@@ -228,3 +228,10 @@ mjolnir_11,295,271	monster	Green Plant	1080,1,180000,90000
 mjolnir_12,0,0	monster	Dustiness	1114,162,5000
 mjolnir_12,0,0	monster	Hunter Fly	1035,43,5000
 mjolnir_12,0,0	monster	Mantis	1139,43,5000
+
+//==================================================
+// mjolnir_13 - Mt.Mjolnir 
+//==================================================
+mjolnir_13,0,0	monster	Dustiness	1114,162,5000
+mjolnir_13,0,0	monster	Hunter Fly	1035,43,5000
+mjolnir_13,0,0	monster	Mantis	1139,43,5000

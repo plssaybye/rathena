@@ -3672,7 +3672,7 @@ Body:
 #            Amount: 10
 
   - Mob: CLOCK
-    EggItem: aegis_9190
+    EggItem: Clock_Egg
     FoodItem: Mystic_Stone
     Fullness: 2   # unknown
     HungryDelay: 120   # unknown

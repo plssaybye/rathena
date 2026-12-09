@@ -37,11 +37,9 @@
 #          Stacked             Whether stackable items are given stacked or not. (Default: true)
 #          Named               Inscribes the item with the obtainer's name. (Default: false)
 #          Bound               Binds the obtained item. (Default: None)
-#          RandomOptionGroup   Applies random options of this group to all equipable items. (Default: None)
-#          RefineMinimum       Applies at least this refine level to all equipable items. (Default: 0)
-#          RefineMaximum       Applies at most this refine level to all equipable items. (Default: 0)
-#          GradeMinimum        Applies at least this level of grade to all equipable items. (Default: None)
-#          GradeMaximum        Applies at most this level of grade to all equipable items. (Default: None)
+#          RandomOptionGroup   Applies random options of this group to all equipable items (Default: None)
+#          RefineMinimum       Applies at least this refine level to all equipable items (Default: 0)
+#          RefineMaximum       Applies at most this refine level to all equipable items (Default: 0)
 #          Clear               Whether the current datas should be removed. (Optional)
 #       Clear                  Remove the given SubGroup. (Optional)
 ###########################################################################
@@ -49,3 +47,185 @@
 Header:
   Type: ITEM_GROUP_DB
   Version: 5
+
+Body:
+  - Group: SHIBA_PACK1
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: C_CLB_SS_EA
+            Amount: 1
+            UniqueId: true
+          - Index: 1
+            Item: K_Secret_Key
+            Amount: 15
+            UniqueId: true
+          - Index: 2
+            Item: CLB_SS_DF_Card
+            Amount: 1
+            UniqueId: true
+  - Group: SHIBA_PACK2
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: C_CLB_SS_LT
+            Amount: 1
+            UniqueId: true
+          - Index: 1
+            Item: K_Secret_Key
+            Amount: 15
+            UniqueId: true
+          - Index: 2
+            Item: CLB_SS_EA_Card
+            Amount: 1
+            UniqueId: true
+  - Group: SHIBA_PACK3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: C_CLB_SS_DF
+            Amount: 1
+            UniqueId: true
+          - Index: 1
+            Item: K_Secret_Key
+            Amount: 15
+            UniqueId: true
+          - Index: 2
+            Item: CLB_SS_LL_Card
+            Amount: 1
+            UniqueId: true
+  - Group: SHIBA_PACK4
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: C_CLB_SS_LL
+            Amount: 1
+            UniqueId: true
+          - Index: 1
+            Item: K_Secret_Key
+            Amount: 15
+            UniqueId: true
+          - Index: 2
+            Item: CLB_SS_LT_Card
+            Amount: 1
+            UniqueId: true
+  - Group: SONIC_PACK3
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: C_Super_Sonic_Mini
+            Amount: 1
+            UniqueId: true
+          - Index: 1
+            Item: K_Secret_Key
+            Amount: 22
+            UniqueId: true
+  - Group: SONIC_PACK1
+    SubGroups:
+      - SubGroup: 0
+        Algorithm: All
+        List:
+          - Index: 0
+            Item: C_Super_Sonic_Mini
+            Amount: 1
+            UniqueId: true
+          - Index: 1
+            Item: K_Secret_Key
+            Amount: 11
+            UniqueId: true
+  - Group: ANNIV23_CARD_PACK
+    SubGroups:
+      - SubGroup: 6
+        Algorithm: Random
+        List:
+          - Index: 0
+            Item: S_Nihil_Card
+            Rate: 300
+          - Index: 1
+            Item: S_Agnes_Card
+            Rate: 300
+          - Index: 2
+            Item: S_Jurgen_Card
+            Rate: 300
+          - Index: 3
+            Item: S_Spica_Card
+            Rate: 300
+          - Index: 4
+            Item: S_Skia_Card
+            Rate: 300
+          - Index: 5
+            Item: S_Kronecker_Card
+            Rate: 300
+          - Index: 6
+            Item: S_Wolf_Card
+            Rate: 300
+          - Index: 7
+            Item: S_Poe_Card
+            Rate: 300
+          - Index: 8
+            Item: S_Kathryn_Card
+            Rate: 400
+          - Index: 9
+            Item: S_Issac_Card
+            Rate: 400
+          - Index: 10
+            Item: S_Meyer_Card
+            Rate: 400
+          - Index: 11
+            Item: S_Helmut_Card
+            Rate: 400
+          - Index: 12
+            Item: S_Catherine_Card
+            Rate: 400
+          - Index: 13
+            Item: S_Friedrich_Card
+            Rate: 400
+          - Index: 14
+            Item: S_Crux_Card
+            Rate: 400
+          - Index: 15
+            Item: S_Elena_Card
+            Rate: 400
+          - Index: 16
+            Item: S_Est_Card
+            Rate: 400
+          - Index: 17
+            Item: aegis_300606
+            Rate: 400
+          - Index: 18
+            Item: aegis_300607
+            Rate: 400
+          - Index: 19
+            Item: aegis_300608
+            Rate: 400
+          - Index: 20
+            Item: S_Gony_Card
+            Rate: 400
+          - Index: 21
+            Item: S_Lookie_Card
+            Rate: 400
+          - Index: 22
+            Item: S_Tes_Card
+            Rate: 400
+          - Index: 23
+            Item: S_Leizi_Card
+            Rate: 400
+          - Index: 24
+            Item: aegis_300719
+            Rate: 400
+          - Index: 25
+            Item: aegis_300720
+            Rate: 400
+          - Index: 26
+            Item: aegis_300722
+            Rate: 400

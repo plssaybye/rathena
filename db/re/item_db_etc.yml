@@ -47969,6 +47969,13 @@ Body:
     Trade:
       NoDrop: true
     Weight: 10
+  - Id: 102948
+    AegisName: Tan_Antiquity
+    Name: Antiquity of Giant Snake
+    Type: Etc
+    Trade:
+      NoDrop: true
+    Weight: 20
   - Id: 300000
     AegisName: IDTest_Card
     Name: IDTest Card
@@ -55365,7 +55372,7 @@ Body:
     Script: |
       bonus bShortAtkRate,3;
   - Id: 300609
-    AegisName: aegis_300609
+    AegisName: Sirena_Card
     Name: Sirena Card
     Type: Card
     Weight: 10
@@ -55384,7 +55391,7 @@ Body:
          }
       }
   - Id: 300610
-    AegisName: aegis_300610
+    AegisName: Guerrero_Card
     Name: Guerrero Card
     Type: Card
     Weight: 10
@@ -55402,7 +55409,7 @@ Body:
          bonus2 bAddEle,Ele_All,15;
       }
   - Id: 300611
-    AegisName: aegis_300611
+    AegisName: Tatsi_Card
     Name: Tatsi Card
     Type: Card
     Weight: 10
@@ -55420,7 +55427,7 @@ Body:
          bonus2 bMagicAddEle,Ele_Fire,8;
       }
   - Id: 300612
-    AegisName: aegis_300612
+    AegisName: Hanom_Card
     Name: Hanom Card
     Type: Card
     Weight: 10
@@ -55438,7 +55445,7 @@ Body:
          bonus2 bAddEle,Ele_Dark,8;
       }
   - Id: 300613
-    AegisName: aegis_300613
+    AegisName: Peska_Card
     Name: Peska Card
     Type: Card
     Weight: 10
@@ -55454,7 +55461,7 @@ Body:
       bonus2 bAddEle,Ele_Holy,25;
       bonus bMaxHPrate,-20;
   - Id: 300614
-    AegisName: aegis_300614
+    AegisName: Diosa_Card
     Name: Diosa Card
     Type: Card
     Weight: 10
@@ -55548,7 +55555,7 @@ Body:
          }
       }
   - Id: 300633
-    AegisName: aegis_300633
+    AegisName: Yggring_Card
     Name: Yggring Card
     Type: Card
     Weight: 10
@@ -55560,7 +55567,7 @@ Body:
     Script: |
       bonus bCrt,7;
   - Id: 300634
-    AegisName: aegis_300634
+    AegisName: Leafeing_Card
     Name: Leafeing Card
     Type: Card
     Weight: 10
@@ -55572,7 +55579,7 @@ Body:
     Script: |
       bonus bCrt,3;
   - Id: 300635
-    AegisName: aegis_300635
+    AegisName: Charcoaring_Card
     Name: Charcoaring Card
     Type: Card
     Weight: 10
@@ -55586,7 +55593,7 @@ Body:
       bonus bDef,80+15*(.@r/3);
       bonus bRes,40+8*(.@r/3);
   - Id: 300636
-    AegisName: aegis_300636
+    AegisName: Vulring_Card
     Name: Vulring Card
     Type: Card
     Weight: 10
@@ -55604,7 +55611,7 @@ Body:
          bonus2 bAddEle,Ele_Wind,8;
       }
   - Id: 300637
-    AegisName: aegis_300637
+    AegisName: Fire_Ring_Card
     Name: Fireloop Card
     Type: Card
     Weight: 10
@@ -55617,7 +55624,7 @@ Body:
       bonus2 bSubEle,Ele_Neutral,15;
       bonus bLongAtkRate,20+4*(getrefine()/3);
   - Id: 300638
-    AegisName: aegis_300638
+    AegisName: Firafflesia_Card
     Name: Firafflesia Card
     Type: Card
     Weight: 10
@@ -55636,7 +55643,7 @@ Body:
          }
       }
   - Id: 300639
-    AegisName: aegis_300639
+    AegisName: Volimpet_Card
     Name: Volimpet Card
     Type: Card
     Weight: 10
@@ -55654,7 +55661,7 @@ Body:
          bonus2 bMagicAddEle,Ele_Earth,8;
       }
   - Id: 300640
-    AegisName: aegis_300640
+    AegisName: Fire_Flower_Card
     Name: Fire Flower Card
     Type: Card
     Weight: 10
@@ -55673,7 +55680,7 @@ Body:
          }
       }
   - Id: 300641
-    AegisName: aegis_300641
+    AegisName: Big_Eye_Card
     Name: Peeping Card
     Type: Card
     Weight: 10
@@ -55702,7 +55709,7 @@ Body:
          bonus2 bMagicAtkEle,Ele_Undead,20;
       }
   - Id: 300642
-    AegisName: aegis_300642
+    AegisName: Corrupted_Silk_Frog_Card
     Name: Polluted Silk Frog Card
     Type: Card
     Weight: 10
@@ -55720,7 +55727,7 @@ Body:
          bonus2 bAddEle,Ele_Fire,8;
       }
   - Id: 300643
-    AegisName: aegis_300643
+    AegisName: Polluted_Silk_Snail_Card
     Name: Polluted Silk Snail Card
     Type: Card
     Weight: 10
@@ -55749,7 +55756,7 @@ Body:
          bonus2 bMagicAtkEle,Ele_Poison,20;
       }
   - Id: 300644
-    AegisName: aegis_300644
+    AegisName: Encroached_Recon_Robot_Card
     Name: Encroached Exploration Robot Card
     Type: Card
     Weight: 10
@@ -55762,7 +55769,7 @@ Body:
       bonus2 bSubEle,Ele_Neutral,20;
       bonus bShortAtkRate,20+4*(getrefine()/3);
   - Id: 300645
-    AegisName: aegis_300645
+    AegisName: Encroached_Repair_Robot_Card
     Name: Encroached Repair Robot Card
     Type: Card
     Weight: 10
@@ -55775,7 +55782,7 @@ Body:
       bonus bVariableCastrate,-5;
       bonus2 bMagicAtkEle,Ele_All,3*(getrefine()/2);
   - Id: 300646
-    AegisName: aegis_300646
+    AegisName: Encroached_Dimik_Card
     Name: Encroached Dimik Card
     Type: Card
     Weight: 10
@@ -55791,7 +55798,7 @@ Body:
       bonus bLongAtkRate,3*(.@r/2);
       bonus bShortAtkRate,3*(.@r/2);
   - Id: 300647
-    AegisName: aegis_300647
+    AegisName: Nyaise_Card
     Name: Nyaise Card
     Type: Card
     Weight: 10
@@ -55809,7 +55816,7 @@ Body:
          bonus2 bMagicAddEle,Ele_Dark,8;
       }
   - Id: 300648
-    AegisName: aegis_300648
+    AegisName: Shadow_Jailer_Card
     Name: Shadow Jailer Card
     Type: Card
     Weight: 10
@@ -55827,7 +55834,7 @@ Body:
          bonus2 bAddEle,Ele_Ghost,8;
       }
   - Id: 300649
-    AegisName: aegis_300649
+    AegisName: Tulip_Card
     Name: Tulip Card
     Type: Card
     Weight: 10
@@ -55840,7 +55847,7 @@ Body:
       bonus bVariableCastrate,-5;
       bonus bMaxSPrate,-5;
   - Id: 300650
-    AegisName: aegis_300650
+    AegisName: Calendula_Card
     Name: Calendula Card
     Type: Card
     Weight: 10
@@ -55853,7 +55860,7 @@ Body:
       bonus bShortAtkRate,7;
       bonus bCritical,2;
   - Id: 300651
-    AegisName: aegis_300651
+    AegisName: Scabiosa_Card
     Name: Scabiosa Card
     Type: Card
     Weight: 10
@@ -55866,7 +55873,7 @@ Body:
       bonus bLongAtkRate,7;
       bonus bVariableCastrate,-5;
   - Id: 300652
-    AegisName: aegis_300652
+    AegisName: Lobelia_Card
     Name: Lobelia Card
     Type: Card
     Weight: 10
@@ -55879,7 +55886,7 @@ Body:
       bonus bDelayrate,-3;
       bonus bVariableCastrate,5;
   - Id: 300653
-    AegisName: aegis_300653
+    AegisName: Myosotis_Card
     Name: Myosotis Card
     Type: Card
     Weight: 10
@@ -55893,7 +55900,7 @@ Body:
       bonus bCritical,5;
       bonus bShortAtkRate,5;
   - Id: 300654
-    AegisName: aegis_300654
+    AegisName: Anemone_Card
     Name: Anemone Card
     Type: Card
     Weight: 10
@@ -55907,7 +55914,7 @@ Body:
       bonus bCritical,5;
       bonus bLongAtkRate,7;
   - Id: 300655
-    AegisName: aegis_300655
+    AegisName: Strange_Skogul_Card
     Name: Uncanny Skogul Card
     Type: Card
     Weight: 10
@@ -55926,7 +55933,7 @@ Body:
          }
       }
   - Id: 300656
-    AegisName: aegis_300656
+    AegisName: Strange_Frus_Card
     Name: Uncanny Frus Card
     Type: Card
     Weight: 10
@@ -55944,7 +55951,7 @@ Body:
          bonus2 bAddEle,Ele_Holy,8;
       }
   - Id: 300657
-    AegisName: aegis_300657
+    AegisName: Listener_Card
     Name: Listener Card
     Type: Card
     Weight: 10
@@ -55962,7 +55969,7 @@ Body:
          bonus2 bMagicAddEle,Ele_Water,8;
       }
   - Id: 300658
-    AegisName: aegis_300658
+    AegisName: Immortal_Legion_Officer_Card
     Name: Immortal Corps Officer Card
     Type: Card
     Weight: 10
@@ -55980,7 +55987,7 @@ Body:
          bonus2 bMagicAddEle,Ele_Holy,8;
       }
   - Id: 300659
-    AegisName: aegis_300659
+    AegisName: Toxit_Card
     Name: Toxit Card
     Type: Card
     Weight: 10
@@ -55998,7 +56005,7 @@ Body:
          bonus2 bAddEle,Ele_All,10;
       }
   - Id: 300660
-    AegisName: aegis_300660
+    AegisName: Lunarina_Card
     Name: Lunarina Card
     Type: Card
     Weight: 10
@@ -56016,7 +56023,7 @@ Body:
          bonus2 bMagicAddSize,Size_All,12;
       }
   - Id: 300661
-    AegisName: aegis_300661
+    AegisName: Bloody_Slasher_Card
     Name: Bloody Slasher Card
     Type: Card
     Weight: 10
@@ -56034,7 +56041,7 @@ Body:
          bonus2 bAddSize,Size_All,12;
       }
   - Id: 300662
-    AegisName: aegis_300662
+    AegisName: Shadiest_Card
     Name: Shadist Card
     Type: Card
     Weight: 10
@@ -56052,7 +56059,7 @@ Body:
          bonus2 bMagicAddEle,Ele_All,10;
       }
   - Id: 300663
-    AegisName: aegis_300663
+    AegisName:  High_Succubus_Card
     Name: High Succubus Card
     Type: Card
     Weight: 10
@@ -56070,7 +56077,7 @@ Body:
          bonus2 bMagicAddEle,Ele_Neutral,8;
       }
   - Id: 300664
-    AegisName: aegis_300664
+    AegisName: High_Incubus_Card
     Name: High Incubus Card
     Type: Card
     Weight: 10
@@ -56088,7 +56095,7 @@ Body:
          bonus2 bAddEle,Ele_Neutral,8;
       }
   - Id: 300665
-    AegisName: aegis_300665
+    AegisName: Abyss_Commander_Card
     Name: Abyss Knight Commander Card
     Type: Card
     Weight: 10
@@ -56113,7 +56120,7 @@ Body:
          bonus2 bAddClass,Class_Boss,7;
       }
   - Id: 300666
-    AegisName: aegis_300666
+    AegisName: Bulgasari_Card
     Name: Bulgasari Card
     Type: Card
     Weight: 10
@@ -56128,7 +56135,7 @@ Body:
       bonus5 bAutoSpell,"AG_ROCK_DOWN",5,100,BF_SHORT|BF_NORMAL,1;
       bonus5 bAutoSpell,"ABC_ABYSS_FLAME_ATK",5,70,BF_SHORT|BF_NORMAL,1;
   - Id: 300667
-    AegisName: aegis_300667
+    AegisName: Glutton_Card
     Name: Glutto Card
     Type: Card
     Weight: 10
@@ -56267,6 +56274,36 @@ Body:
       bonus2 bSubEle,Ele_Neutral,-10;
       bonus bCritAtkRate,4+4*(getrefine()/2);
       bonus bCritical,5;
+  - Id: 300732
+    AegisName: CLB_GAT_card1
+    Name: Gatchaman Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 300733
+    AegisName: CLB_GAT_card2
+    Name: Galactor Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
+  - Id: 300734
+    AegisName: CLB_GAT_card3
+    Name: Bird Missile Card
+    Type: Card
+    Weight: 10
+    Locations:
+      Garment: true
+    Flags:
+      BuyingStore: true
+      DropEffect: CLIENT
   - Id: 310000
     AegisName: Ranger_Top2
     Name: Sniper Stone II (Top)
@@ -90536,6 +90573,153 @@ Body:
       .@m = getskilllv("SJ_LIGHTOFSTAR");
       bonus2 bSkillAtk,"SJ_FALLINGSTAR_ATK",.@m*4;
       bonus2 bSkillAtk,"SJ_FALLINGSTAR_ATK2",.@m*4;
+  - Id: 314804
+    AegisName: AT_Soul_AC
+    Name: Alitea Soul (Alpha Claw)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bSkillAtk,"AT_ALPHA_CLAW",2+(getrefine()/2);
+  - Id: 314805
+    AegisName: AT_Soul_FF
+    Name: Alitea Soul (Frenzy Fang)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bSkillAtk,"AT_FRENZY_FANG",2+(getrefine()/2);
+  - Id: 314806
+    AegisName: AT_Soul_PS
+    Name: Alitea Soul (Pinion Shot)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bSkillAtk,"AT_PINION_SHOT",2+(getrefine()/2);
+  - Id: 314807
+    AegisName: AT_Soul_QS
+    Name: Alitea Soul (Quill Spear)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"AT_QUILL_SPEAR",2+(.@r/2);
+      bonus2 bSkillAtk,"AT_QUILL_SPEAR_S",2+(.@r/2);
+  - Id: 314808
+    AegisName: AT_Soul_GS
+    Name: Alitea Soul (Glacial Shard)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bSkillAtk,"AT_GLACIER_SHARD",2+(getrefine()/2);
+  - Id: 314809
+    AegisName: AT_Soul_RP
+    Name: Alitea Soul (Roaring Piercer)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@r = getrefine();
+      bonus2 bSkillAtk,"AT_ROARING_PIERCER",2+(.@r/2);
+      bonus2 bSkillAtk,"AT_ROARING_PIERCER_S",2+(.@r/2);
+  - Id: 314810
+    AegisName: AT_Soul_TH
+    Name: Alitea Soul (Terra Harvest)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bSkillAtk,"AT_TERRA_HARVEST",2+(getrefine()/2);
+  - Id: 314850
+    AegisName: aegis_314850    # !todo check aegis name
+    Name: Druid Stone (Upper)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus bMatk,3*getskilllv("DR_NATURE_LOGIC");
+      bonus bAtk,2*getskilllv("DR_BEASTY_NOSE");
+      bonus bAtk,2*getskilllv("DR_SHARPE_EYES");
+      bonus2 bSkillAtk,"DR_WIND_BOMB",15;
+      bonus2 bSkillAtk,"DR_AROUND_FLOWER",15;
+  - Id: 314851
+    AegisName: aegis_314851    # !todo check aegis name
+    Name: Druid Stone (Middle)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bSkillAtk,"DR_ICE_CLOUD",15;
+      bonus2 bSkillAtk,"DR_LOW_FLIGHT",15;
+      bonus2 bSkillAtk,"DR_CRUEL_BITE",15;
+  - Id: 314852
+    AegisName: aegis_314852    # !todo check aegis name
+    Name: Druid Stone (Lower)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bSkillAtk,"DR_EARTH_FLOWER",15;
+      bonus2 bSkillAtk,"DR_NOMERCY_CLAW",15;
+      bonus2 bSkillAtk,"DR_FLICKING_TONADO",15;
+  - Id: 1002626
+    AegisName: Alitea_Stone_Garment
+    Name: Alitea Stone (Garment)
+    Type: Etc
+    Weight: 10
+  - Id: 314849
+    AegisName: Alitea_Stone_Garment_Enchant
+    Name: Alitea Stone (Garment)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bAddEle,Ele_All,getskilllv("AT_SIXTH_SENSE");
+      bonus2 bMagicAddEle,Ele_All,getskilllv("AT_NATURE_AID");
+  - Id: 1002625
+    AegisName: KarnosStone_Robe    # !todo check aegis name
+    Name: Karnos Stone (Garment)
+    Type: Etc
+    Weight: 10
+  - Id: 1002630
+    AegisName: KarnosStone_Head_Top    # !todo check aegis name
+    Name: Karnos Stone (Upper)
+    Type: Etc
+    Weight: 10
+  - Id: 1002631
+    AegisName: KarnosStone_Head_Mid    # !todo check aegis name
+    Name: Karnos Stone (Middle)
+    Type: Etc
+    Weight: 10
+  - Id: 1002632
+    AegisName: KarnosStone_Head_Low    # !todo check aegis name
+    Name: Karnos Stone (Lower)
+    Type: Etc
+    Weight: 10
+  - Id: 314848
+    AegisName: aegis_314848    # !todo check aegis name
+    Name: Karnos Stone (Garment)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus2 bSkillAtk,"KR_CHOP_CHOP",10;
+      bonus2 bSkillAtk,"KR_FEATHER_SPRINKLE",10;
+  - Id: 314853
+    AegisName: aegis_314853    # !todo check aegis name
+    Name: Karnos Stone (Upper)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      .@m = getskilllv("KR_NATURE_VIGOUR")*2;
+      bonus2 bMagicAtkEle,Ele_Water,.@m;
+      bonus2 bMagicAtkEle,Ele_Wind,.@m;
+      bonus2 bMagicAtkEle,Ele_Earth,.@m;
+  - Id: 314854
+    AegisName: aegis_314854    # !todo check aegis name
+    Name: Karnos Stone (Middle)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus bAtkRate,getskilllv("KR_WOLF_INSTINCT");
+  - Id: 314855
+    AegisName: aegis_314855    # !todo check aegis name
+    Name: Karnos Stone (Lower)
+    Type: Card
+    SubType: Enchant
+    Script: |
+      bonus bLongAtkRate,getskilllv("KR_RAPTORIAL_INSTINCT");
   - Id: 314813
     AegisName: aegis_314813
     Name: Phoenix Operation Footprints    # !todo check english name
@@ -99661,7 +99845,7 @@ Body:
       NoMail: true
       NoAuction: true
   - Id: 1001975
-    AegisName: aegis_1001975
+    AegisName: ch1_gray_petals
     Name: Gray Petal    # !todo check english name
     Type: Etc
     Buy: 1050
@@ -99682,7 +99866,7 @@ Body:
       NoMail: true
       NoAuction: true
   - Id: 1001977
-    AegisName: aegis_1001977
+    AegisName: ch1_hal
     Name: Hal    # !todo check english name
     Type: Etc
     Buy: 1100
@@ -99690,42 +99874,42 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 1001978
-    AegisName: aegis_1001978
+    AegisName: Scarlet_Hal
     Name: Crimson Hal    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001979
-    AegisName: aegis_1001979
+    AegisName: Ch1_Light_Green_Hal
     Name: Light Green Hal    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001980
-    AegisName: aegis_1001980
+    AegisName: Ch1_Light_Yellow_Hal
     Name: Light Yellow Hal    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001981
-    AegisName: aegis_1001981
+    AegisName: Ch1_Sky_Blue_Hal
     Name: Sky Blue Hal    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001982
-    AegisName: aegis_1001982
+    AegisName: Ch1_Purple_Hal
     Name: Purple Hal    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001983
-    AegisName: aegis_1001983
+    AegisName: Ch1_Black_Hal
     Name: Black Hal    # !todo check english name
     Type: Etc
     Weight: 10
@@ -99744,28 +99928,28 @@ Body:
       NoMail: true
       NoAuction: true
   - Id: 1001985
-    AegisName: aegis_1001985
+    AegisName: Ch1_Steako
     Name: Stacho    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001986
-    AegisName: aegis_1001986
+    AegisName: Ch1_Black_Wing
     Name: Black Wing Piece    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001987
-    AegisName: aegis_1001987
+    AegisName: Ch1_Huge_Leaf
     Name: Giant Fireweed Leaf    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001988
-    AegisName: aegis_1001988
+    AegisName: Ch1_Sound_Bean
     Name: Sound Bean    # !todo check english name
     Type: Etc
     Buy: 1250
@@ -99773,14 +99957,14 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 1001989
-    AegisName: aegis_1001989
+    AegisName: Red_Ash
     Name: Red Ash    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001990
-    AegisName: aegis_1001990
+    AegisName: Ch1_Fire_Ring
     Name: Fire Ring    # !todo check english name
     Type: Etc
     Buy: 1340
@@ -99788,14 +99972,14 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 1001991
-    AegisName: aegis_1001991
+    AegisName: Set_of_Giant_Fang
     Name: Thick Tooth Piece    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001992
-    AegisName: aegis_1001992
+    AegisName: ch1_noise
     Name: Noise    # !todo check english name
     Type: Etc
     Buy: 1450
@@ -99803,14 +99987,14 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 1001993
-    AegisName: aegis_1001993
+    AegisName: Purple_Anemone
     Name: Violet Anemone    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1001994
-    AegisName: aegis_1001994
+    AegisName: Black_Tulip
     Name: Black Tulip    # !todo check english name
     Type: Etc
     Buy: 1340
@@ -99818,7 +100002,7 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 1001995
-    AegisName: aegis_1001995
+    AegisName: ch1_calendula
     Name: Calendula    # !todo check english name
     Type: Etc
     Weight: 10
@@ -100008,28 +100192,28 @@ Body:
       BuyingStore: true
       DropEffect: CLIENT
   - Id: 1002017
-    AegisName: aegis_1002017
+    AegisName: ch1_scabiosa
     Name: Scabiosa    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1002018
-    AegisName: aegis_1002018
+    AegisName: Myosotosis
     Name: Myosotis    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1002019
-    AegisName: aegis_1002019
+    AegisName: Lobelia
     Name: Lobelia    # !todo check english name
     Type: Etc
     Weight: 10
     Flags:
       BuyingStore: true
   - Id: 1002020
-    AegisName: aegis_1002020
+    AegisName: Ch1_Teardrop
     Name: Tears of the King's Eye    # !todo check english name
     Type: Etc
     Buy: 1160
@@ -100037,7 +100221,7 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 1002021
-    AegisName: aegis_1002021
+    AegisName: Yggpy
     Name: Igpi    # !todo check english name
     Type: Etc
     Buy: 840
@@ -100137,7 +100321,7 @@ Body:
       NoMail: true
       NoAuction: true
   - Id: 1002048
-    AegisName: aegis_1002048
+    AegisName: Ch1_Lava_Jelly
     Name: Soft Lava Jelly    # !todo check english name
     Type: Etc
     Buy: 1180
@@ -102170,6 +102354,11 @@ Body:
     EquipLevelMin: 1
     Script: |
       bonus bAtkEle,Ele_Holy;
+  - Id: 1229999
+    AegisName: Casp_Check
+    Name: Check of Caspen Bank
+    Type: Etc
+    Weight: 1
   - Id: 1230000
     AegisName: IDTest_ammo
     Name: IDTest ammo

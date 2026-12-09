@@ -22,7 +22,7 @@
 # Homunculus Settings
 #
 ###########################################################################
-# - Class                   Base class.
+# - BaseClass               Base class.
 #   Name                    Name of homunculus.
 #   EvolutionClass          Evolution class.
 #   Food                    Homunculus food item. (Default: Pet_Food)

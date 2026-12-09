@@ -1,0 +1,36 @@
+//===== rAthena Script =======================================
+//= OCP 81 Item Shop (March 5, 2026)
+//===== Description: =========================================
+//= Custom NPC selling OCP 81 items via Zeny or Cash Points.
+//============================================================
+
+prontera,147,167,4	script	OCP 81 Merchant	4_M_NFMAN,{
+	mes "[OCP 81 Merchant]";
+	mes "Welcome! I sell exclusive equipment and items from the ^0000FFOverseas Care Package 81^000000.";
+	mes "Please select your preferred payment method:";
+	next;
+	switch(select("Pay with Zeny:Pay with Cash Points (#CASHPOINTS):Cancel")) {
+	case 1:
+		close2;
+		callshop "OCP81_Zeny_Shop", 1;
+		end;
+	case 2:
+		close2;
+		callshop "OCP81_Cash_Shop", 1;
+		end;
+	case 3:
+		mes "[OCP 81 Merchant]";
+		mes "Come back anytime if you change your mind!";
+		close;
+	}
+}
+
+// ===========================================================
+// SHOP 1: ZENY SHOP (Format: <Item_ID>:<Zeny_Price>)
+// ===========================================================
+-	shop	OCP81_Zeny_Shop	-1,550169:50000000,510209:30000000,401290:30000000,470042:30000000,490791:30000000,460004:15000000,480098:15000000,106604:15000000,420007:10000000,460032:10000000,1000766:5000000
+
+// ===========================================================
+// SHOP 2: CASH POINTS SHOP (Format: <Item_ID>:<Cash_Price>)
+// ===========================================================
+-	pointshop	OCP81_Cash_Shop	-1,#CASHPOINTS,550169:5000,510209:3000,401290:3000,470042:3000,490791:3000,460004:1500,480098:1500,106604:1500,420007:1000,460032:1000,1000766:500

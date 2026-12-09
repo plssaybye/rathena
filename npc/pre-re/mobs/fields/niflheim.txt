@@ -64,7 +64,7 @@ OnInit:
 
 OnTimer7980000:
 	stopnpctimer;
-    	switch(rand(7))
+    	switch(rand(6))
 	{
 
 	case 0:

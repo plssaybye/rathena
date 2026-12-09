@@ -40,3 +40,13 @@ mosk_dun03,207,221,5,5	boss_monster	Gopinich	1885,1,7200000,600000,1
 mosk_dun03,0,0	monster	Yellow Plant	1081,11,5000
 mosk_dun03,0,0	monster	White Plant	1082,11,5000
 mosk_dun03,0,0	monster	Shining Plant	1083,5,10000
+
+//==================================================
+// mosk_dun04 - Moscovia Dungeon 4
+//==================================================
+mosk_dun04,0,0	monster	Wolf	1013,20,20000
+mosk_dun04,0,0	monster	Woodie	2963,20,20000
+mosk_dun04,0,0	monster	Wood Goblin	1880,15,10000,10000
+mosk_dun04,0,0	monster	Les	1881,33,10000,10000
+mosk_dun04,0,0	monster	Mavka	1884,10,20000,10000
+mosk_dun04,0,0	monster	Domovoi	2336,40,20000

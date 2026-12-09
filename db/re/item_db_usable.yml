@@ -53387,7 +53387,7 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
-      getitem 7776,10;
+      getitem 17475,10;
   - Id: 17477
     AegisName: Unlimited_Box2
     Name: Unlimited Box II
@@ -66489,6 +66489,21 @@ Body:
       Container: true
     Script: |
       getgroupitem(IG_BIO_REACTANT_BOX);
+  - Id: 41180
+    AegisName: AP_Potion
+    Name: AP Potion
+    Type: Healing
+    Buy: 5000
+    Weight: 10
+    Script: |
+      set AP, 200;
+  - Id: 41181
+    AegisName: AP_Potion_Box
+    Name: AP Potion Box
+    Type: Healing
+    Weight: 10
+    Script: |
+      getitem 41180,10;
   - Id: 100000
     AegisName: IDTest_Special
     Name: IDTest Special
@@ -79221,6 +79236,78 @@ Body:
       Sitting: true
     Script: |
       pet;
+  - Id: 103225
+    AegisName: Shibasays_Pack1_US
+    Name: Shiba Says Package 1
+    Type: Cash
+    Buy: 20
+    Weight: 10
+    Flags:
+      Container: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_SHIBA_PACK1);
+  - Id: 103226
+    AegisName: Shibasays_Pack2_US
+    Name: Shiba Says Package 2
+    Type: Cash
+    Buy: 20
+    Weight: 10
+    Flags:
+      UniqueId: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_SHIBA_PACK2);
+  - Id: 103227
+    AegisName: Shibasays_Pack3_US
+    Name: Shiba Says Package 3
+    Type: Cash
+    Buy: 20
+    Weight: 10
+    Flags:
+      UniqueId: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_SHIBA_PACK3);
+  - Id: 103228
+    AegisName: Shibasays_Pack4_US
+    Name: Shiba Says Package 4
+    Type: Cash
+    Buy: 20
+    Weight: 10
+    Flags:
+      UniqueId: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_SHIBA_PACK4);
   - Id: 103234
     AegisName: aegis_103234
     Name: Costume Enchant Stone Box 36
@@ -80601,7 +80688,7 @@ Body:
     Script: |
       getgroupitem(IG_YOR_CARD_P_BOX);
   - Id: 103523
-    AegisName: aegis_103523
+    AegisName: Encroached_Fruit
     Name: Encroached Fruit
     Type: Usable
     Weight: 30
@@ -83903,6 +83990,13 @@ Body:
       NoGuildStorage: true
     Script: |
       getgroupitem(IG_RT_CH01_YGGLEAF_3);
+  - Id: 107565
+    AegisName: ANNIV23_CARD_PACK
+    Name: "[Event] 23rd Anniversary Card Pack"
+    Type: Usable
+    Weight: 0
+    Script: |
+      getgroupitem(IG_ANNIV23_CARD_PACK);
   - Id: 200000
     AegisName: IDTest_Cash
     Name: IDTest Cash
@@ -85974,6 +86068,42 @@ Body:
       NoAuction: true
     Script: |
       getgroupitem(IG_CHAOS_EMERALD_PACK_);
+  - Id: 200388
+    AegisName: Sonic_Premium_Pack3_US
+    Name: Booster Super Sonic Package
+    Type: Cash
+    Buy: 20
+    Weight: 10
+    Flags:
+      UniqueId: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_SONIC_PACK3);
+  - Id: 200382
+    AegisName: Sonic_Premium_Pack1_US
+    Name: Premium Super Sonic Package
+    Type: Cash
+    Buy: 20
+    Weight: 10
+    Flags:
+      UniqueId: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      getgroupitem(IG_SONIC_PACK1);
   - Id: 200385
     AegisName: CostumeMilePack_34_1
 #   Name: Nyangvine Costume Mileage Package I (Stone Box 34)
@@ -88569,14 +88699,14 @@ Body:
     Flags:
       BuyingStore: true
   - Id: 1100028
-    AegisName: aegis_1100028
+    AegisName: Delicious_Noodle
     Name: Delicious Noodle
     Type: Healing
     Weight: 10
     Script: |
       itemheal 0,300; /* average value */
   - Id: 1100029
-    AegisName: aegis_1100029
+    AegisName: Delicious_Dumplings
     Name: Delicious Dumplings
     Type: Healing
     Weight: 10

@@ -114799,6 +114799,8 @@ Body:
             Item: Gaebolg_Muffler
             RefineMinimum: 11
             RefineMaximum: 11
+            RefineMinimum: 11
+            RefineMaximum: 11
             Rate: 20
           - Index: 23
             Item: Gaebolg_Glove
@@ -117118,15 +117120,15 @@ Body:
             Rate: 1000
             Amount: 16
           - Index: 5
-            Item: aegis_103523
+            Item: Encroached_Fruit
             Rate: 50
             Amount: 3
           - Index: 6
-            Item: aegis_103523
+            Item: Encroached_Fruit
             Rate: 100
             Amount: 2
           - Index: 7
-            Item: aegis_103523
+            Item: Encroached_Fruit
             Rate: 200
           - Index: 8
             Item: Yorscalp_Serpent
@@ -117619,7 +117621,7 @@ Body:
             Item: K_Secret_Key
             Amount: 20
           - Index: 2
-            Item: aegis_410279
+            Item: Autumn_Full_Moon
   - Group: LI_NYANGVINE_BOX1_37
     SubGroups:
       - SubGroup: 0
@@ -128087,7 +128089,7 @@ Body:
             Item: Small_Mana_Potion
             Amount: 250
           - Index: 2
-            Item: aegis_410280
+            Item: C_Niflheim_Night_Sky
           - Index: 3
             Item: Evt_Cos_Coin
             Amount: 35

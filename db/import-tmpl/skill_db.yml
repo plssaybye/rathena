@@ -141,3 +141,13 @@
 Header:
   Type: SKILL_DB
   Version: 4
+
+Body:
+  - Id: 578
+    Name: DE_BERSERKAIZER
+    Description: Berserkaizer
+    MaxLevel: 1
+    Type: None
+    TargetType: Self
+    DamageFlags:
+      NoDamage: true

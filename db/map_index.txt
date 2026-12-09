@@ -1321,3 +1321,18 @@ tra_fild03
 //======================================================================================
 // - Other/Extra maps -
 //======================================================================================
+caspen
+casp_wmill
+casp_step
+casp_in02
+casp_in01
+casp_fild01
+casp_fild02
+casp_dun01
+casp_dun02
+casp_chc
+casp_cave
+casp_auct01
+casp_auct02
+mjolnir_13
+mosk_dun04

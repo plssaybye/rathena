@@ -13,7 +13,9 @@
 //= 1.1 Switched to 'getbattleflag', credits to Saithis. [Euphy]
 //============================================================
 
-prontera,170,180,1	script	Stylist#custom_stylist	122,{
+//= Stylist of Prontera
+//===================================================
+prontera,168,197,5	script	Stylist#custom_stylist	4_F_02,{
 	setarray .@Styles[1],
 		getbattleflag("max_cloth_color"),
 		getbattleflag("max_hair_style"),

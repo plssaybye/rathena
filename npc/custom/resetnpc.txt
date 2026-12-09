@@ -11,7 +11,7 @@
 //=	Changed set -> setarray, Improved text with F_InsertPlural
 //= 1.5 Added sc_end_class to reset related status changes [sader1992]
 //============================================================
-prontera,150,193,4	script	Reset Girl	124,{
+prontera,144,199,4	script	Reset Girl	70,{
 	//	 		Skills,	Stats,	Both,	Limit
 	setarray .@Reset,	5000,	5000,	9000,	0;
 	mes "[Reset Girl]";
@@ -47,3 +47,8 @@ prontera,150,193,4	script	Reset Girl	124,{
 	if(.@Reset[3]) set reset_limit,reset_limit + 1;
 	close;
 }
+
+// Duplicates (Training Ground)
+//============================================================
+tra_fild,109,175,4	duplicate(Reset Girl)	Reset Girl#tg1	70
+tra_fild,119,79,3	duplicate(Reset Girl)	Reset Girl#tg2	70

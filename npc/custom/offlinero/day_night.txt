@@ -1,0 +1,29 @@
+//===== rAthena Script =======================================
+//= Day & Night Cycle
+//===== By: ==================================================
+//= WSM
+//===== Current Version: =====================================
+//= 1.1
+//===== Description: =========================================
+//= Toggles server day/night every 30 minutes
+//===== Additional Comments: =================================
+-	script	DayNightCycle	-1,{
+
+	OnInit:
+		set $is_night, 0;
+		initnpctimer;
+		end;
+
+	OnTimer1800000: // Every 30 minutes
+		if ($is_night == 0) {
+			atcommand "@night";
+			set $is_night, 1;
+			announce "*** Night has fallen over the realm... ***", bc_all;
+		} else {
+			atcommand "@day";
+			set $is_night, 0;
+			announce "*** The sun rises, bringing a new day! ***", bc_all;
+		}
+		initnpctimer;
+		end;
+}

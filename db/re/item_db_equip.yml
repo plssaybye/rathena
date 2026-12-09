@@ -2610,6 +2610,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2646,6 +2648,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2681,6 +2685,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2717,6 +2723,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2753,6 +2761,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2788,6 +2798,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2824,6 +2836,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2860,6 +2874,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2895,6 +2911,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -2931,6 +2949,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -2967,6 +2987,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -3002,6 +3024,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -3038,6 +3062,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -3074,6 +3100,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -3109,6 +3137,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -3145,6 +3175,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -3181,6 +3213,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -3216,6 +3250,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -4133,6 +4169,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -4170,6 +4208,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -4207,6 +4247,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -5417,6 +5459,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -5442,6 +5486,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -5466,6 +5512,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -5490,6 +5538,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -5511,6 +5561,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -5560,6 +5612,8 @@ Body:
       Merchant: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -5605,6 +5659,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -5625,6 +5681,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -5710,6 +5768,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -5747,6 +5807,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -5888,6 +5950,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -6646,6 +6710,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -6668,6 +6734,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -6689,6 +6757,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -6711,6 +6781,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -6733,6 +6805,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -6754,6 +6828,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -6776,6 +6852,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -6798,6 +6876,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -6819,6 +6899,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -6841,6 +6923,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -6863,6 +6947,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -6884,6 +6970,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -6905,6 +6993,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -6929,6 +7019,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -6953,6 +7045,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -6978,6 +7072,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7003,6 +7099,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7030,6 +7128,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7054,6 +7154,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7082,6 +7184,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7112,6 +7216,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7140,6 +7246,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7178,6 +7286,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7209,6 +7319,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7330,6 +7442,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7362,6 +7476,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -7397,6 +7513,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -7431,6 +7549,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -7450,6 +7570,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7582,6 +7704,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7648,6 +7772,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -7723,6 +7849,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -7814,6 +7942,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -7842,6 +7972,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7867,6 +7999,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -7926,6 +8060,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -7959,6 +8095,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -10425,6 +10563,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -10452,6 +10592,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -10478,6 +10620,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -10505,6 +10649,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -10532,6 +10678,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -10558,6 +10706,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -10585,6 +10735,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -10612,6 +10764,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -10639,6 +10793,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -10664,6 +10820,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -10689,6 +10847,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -10714,6 +10874,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -10739,6 +10901,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -10764,6 +10928,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -10789,6 +10955,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -10813,6 +10981,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -10838,6 +11008,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -10863,6 +11035,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -10888,6 +11062,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -10913,6 +11089,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -10938,6 +11116,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -11128,6 +11308,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -11257,6 +11439,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -11286,6 +11470,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -11445,6 +11631,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -11486,6 +11674,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -11557,6 +11747,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -11581,6 +11773,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -24689,6 +24883,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Left_Hand: true
     ArmorLevel: 1
@@ -27171,6 +27367,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -27190,6 +27388,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -30709,6 +30909,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -31056,6 +31258,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -35544,6 +35748,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -41160,6 +41366,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -43195,6 +43403,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Head_Mid: true
       Head_Top: true
@@ -43578,6 +43788,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -58897,19 +59109,19 @@ Body:
       NoMail: true
       NoAuction: true
   - Id: 9157
-    AegisName: aegis_9157
+    AegisName: ice_seahorse_egg
     Name: Ice Seahorse Egg
     Type: PetEgg
   - Id: 9169
-    AegisName: aegis_9169
+    AegisName: C_Tower_Egg
     Name: Clock Tower Manager Egg
     Type: PetEgg
   - Id: 9170
-    AegisName: aegis_9170
+    AegisName: Angelgolt_Egg
     Name: Angelgolt Egg
     Type: PetEgg
   - Id: 9171
-    AegisName: aegis_9171
+    AegisName: Timeholder_Egg
     Name: Timeholder Egg
     Type: PetEgg
   - Id: 9183
@@ -58925,15 +59137,15 @@ Body:
     Name: Skeggiold Egg
     Type: PetEgg
   - Id: 9190
-    AegisName: aegis_9190
+    AegisName: Clock_Egg
     Name: Clock Egg
     Type: PetEgg
   - Id: 9192
-    AegisName: aegis_9192
+    AegisName: giant_honet_egg
     Name: Giant Hornet Egg
     Type: PetEgg
   - Id: 9193
-    AegisName: aegis_9193
+    AegisName: mistress_egg
     Name: Mistress Egg
     Type: PetEgg
   - Id: 10001
@@ -59189,6 +59401,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -59226,6 +59440,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -59264,6 +59480,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -60102,6 +60320,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -60275,6 +60495,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -60327,6 +60549,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -60445,6 +60669,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -60478,6 +60704,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -60511,6 +60739,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -60777,6 +61007,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -60836,6 +61068,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -60877,6 +61111,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -60918,6 +61154,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -61287,6 +61525,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -61480,6 +61720,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -61523,6 +61765,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -61686,6 +61930,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -61855,6 +62101,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -62116,6 +62364,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -62156,6 +62406,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -62235,6 +62487,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -62323,6 +62577,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -69915,6 +70171,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -79757,6 +80015,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -79786,6 +80046,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -79818,6 +80080,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -79848,6 +80112,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -79999,6 +80265,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -80033,6 +80301,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -80058,6 +80328,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -80153,6 +80425,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -80187,6 +80461,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -80222,6 +80498,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -80282,6 +80560,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -80343,6 +80623,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -80382,6 +80664,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -80421,6 +80705,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -80746,6 +81032,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -80776,6 +81064,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -80806,6 +81096,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -80869,6 +81161,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -81091,6 +81385,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -81308,6 +81604,8 @@ Body:
       Priest: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -88367,6 +88665,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -89029,6 +89329,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Head_Top: true
     ArmorLevel: 1
@@ -111137,6 +111439,10 @@ Body:
       NoAuction: true
     ArmorLevel: 1
     View: 181
+    Script: |
+      hateffect HAT_EF_2023RTC_S_Robe1,true;
+    UnEquipScript: |
+      hateffect HAT_EF_2023RTC_S_Robe1,false;
   - Id: 20623
     AegisName: C_2023RTC_S_Robe2
     Name: Costume Runner Up of ROS 2023
@@ -111311,6 +111617,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -119959,6 +120267,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -119983,6 +120292,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120008,6 +120318,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120032,6 +120343,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120055,6 +120367,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120081,6 +120394,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120107,6 +120421,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120132,6 +120447,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120158,6 +120474,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120183,6 +120500,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120207,6 +120525,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -120234,6 +120553,7 @@ Body:
       Rebellion: true
       # Star_Emperor: true
       # Soul_Reaper: true
+      Karnos: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -135638,8 +135958,7 @@ Body:
       SuperNovice: true
       Spirit_Handler: true
       Wizard: true
-    Classes:
-      Fourth: true
+      Alitea: true
     Locations:
       Shadow_Weapon: true
     EquipLevelMin: 200
@@ -135684,6 +136003,7 @@ Body:
       SuperNovice: true
       Spirit_Handler: true
       Wizard: true
+      Karnos: true
     Classes:
       Fourth: true
     Locations:
@@ -141944,6 +142264,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -142076,6 +142398,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -142105,6 +142429,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -142131,6 +142457,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -142156,6 +142484,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -142186,6 +142516,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -142852,6 +143184,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -149208,6 +149542,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -149251,6 +149587,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -149292,6 +149630,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -149458,6 +149798,8 @@ Body:
       SuperNovice: true
       Ninja: true
       KagerouOboro: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -149678,6 +150020,8 @@ Body:
       SuperNovice: true
       Ninja: true
       KagerouOboro: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -169359,6 +169703,8 @@ Body:
     EquipLevelMin: 1
     Refineable: true
     View: 548
+    Trade:
+      NoDrop: true
     Script: |
       if (getrefine()>6) {
          bonus bCritical,10;
@@ -173436,7 +173782,7 @@ Body:
     Weight: 300
     Defense: 20
     Slots: 1
-    Jobs:
+    Job:
       Crusader: true
       Knight: true
       Swordman: true
@@ -173469,7 +173815,7 @@ Body:
     Weight: 300
     Defense: 20
     Slots: 1
-    Jobs:
+    Job:
       Crusader: true
       Knight: true
       Swordman: true
@@ -178487,7 +178833,7 @@ Body:
     View: 2673
   - Id: 400799
     AegisName: C_JP_EV18
-    Name: Costume Kumamon Bald Person    # !todo check english name
+    Name: Costume Kumamon Hat    # !todo check english name
     Type: Armor
     Locations:
       Costume_Head_Top: true
@@ -178501,6 +178847,16 @@ Body:
       NoGuildStorage: true
     ArmorLevel: 1
     View: 2675
+    Script: |
+      bonus bBaseAtk,50;
+      bonus bMatk,50;
+      bonus bCriticalRate,10;
+      bonus bVariableCastrate,-10;
+      bonus2 bExpAddRace,RC_All,5;
+      bonus2 bAddEle,Ele_All,10;
+      bonus2 bMagicAddEle,Ele_All,10;
+      bonus2 bAddSize,Size_All,10;
+      bonus2 bMagicAddSize,Size_All,10;
   - Id: 400801
     AegisName: C_FumiHausu_Doll
     Name: Costume Fumi Hausu Doll
@@ -180465,6 +180821,110 @@ Body:
                bonus2 bAddSize,Size_All,10;
                if (.@g>=ENCHANTGRADE_A) {
                   bonus2 bAddEle,Ele_All,10;
+               }
+            }
+         }
+      }
+  - Id: 401175
+    AegisName: Sky_Rune_Crown_AT
+    Name: Sky Rune Crown (Alitea)    # !todo check english name
+    Type: Armor
+    Defense: 50
+    Slots: 1
+    Jobs:
+      Karnos: true
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 2
+    EquipLevelMin: 240
+    Refineable: true
+    Gradable: true
+    View: 2692
+    Script: |
+      .@g = getenchantgrade();
+      .@r = getrefine();
+      bonus bMatk,5*(.@r/2);
+      bonus bMatkRate,2*(.@r/3);
+      bonus2 bMagicAtkEle,Ele_Water,2*(.@r/3);
+      bonus2 bSkillAtk,"AT_GLACIER_SHARD",5*(.@r/4);
+      bonus2 bSkillAtk,"AT_GLACIER_NOVA",5*(.@r/4);
+      if (.@r>=7) {
+         bonus2 bMagicAtkEle,Ele_Water,10;
+         if (.@r>=9) {
+            bonus bSMatk,5;
+            if (.@r>=11) {
+               bonus bFixedCast,-500;
+            }
+         }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         bonus bSMatk,5;
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"AT_GLACIER_NOVA",10;
+            if (.@g>=ENCHANTGRADE_B) {
+               bonus2 bMagicAddSize,Size_All,10;
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus2 bMagicAddEle,Ele_All,10;
+               }
+            }
+         }
+      }
+  - Id: 401195
+    AegisName: Frontier_R_Crown_AT
+    Name: Frontier Rune Crown (Alitea)    # !todo check english name
+    Type: Armor
+    Weight: 1000
+    Defense: 60
+    Slots: 1
+    Jobs:
+      Karnos: true
+    Classes:
+      Fourth: true
+    Locations:
+      Head_Top: true
+    ArmorLevel: 2
+    EquipLevelMin: 265
+    Refineable: true
+    Gradable: true
+    View: 2733
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      .@g = getenchantgrade();
+      .@r = getrefine();
+      bonus bAtkRate,4*(.@r/3);
+      bonus2 bSkillAtk,"AT_FERAL_CLAW",5*(.@r/4);
+      bonus2 bSkillAtk,"AT_ALPHA_CLAW",5*(.@r/4);
+      if (.@r>=7) {
+         bonus bShortAtkRate,10;
+         if (.@r>=9) {
+            bonus2 bAddRace,RC_All,15;
+            bonus2 bAddRace,RC_Player_Human,-15;
+            bonus2 bAddRace,RC_Player_Doram,-15;
+            bonus bPAtk,7;
+            if (.@r>=12) {
+               bonus bCritical,10;
+               bonus bDelayrate,-5;
+               bonus bCritAtkRate,15;
+            }
+         }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         bonus bPAtk,5;
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus bMaxHPrate,5;
+            bonus bMaxSPrate,5;
+            if (.@g>=ENCHANTGRADE_B) {
+               bonus bShortAtkRate,10;
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus2 bAddSize,Size_All,15;
                }
             }
          }
@@ -183909,7 +184369,7 @@ Body:
     ArmorLevel: 1
     View: 2437
   - Id: 410279
-    AegisName: aegis_410279
+    AegisName: Autumn_Full_Moon
     Name: Costume Autumn Fullmoon
     Type: Armor
     Locations:
@@ -183920,12 +184380,16 @@ Body:
     UnEquipScript: |
       hateffect HAT_EF_AUTUMN_FULL_MOON,false;
   - Id: 410280
-    AegisName: aegis_410280
-    Name: Costume Niflheim Night Sky
+    AegisName: C_Niflheim_Night_Sky
+    Name: Costume Niflheim night sky
     Type: Armor
     Locations:
       Costume_Head_Low: true
     ArmorLevel: 1
+    Script: |
+      hateffect HAT_EF_Niflheim_Night_Sky,true;
+    UnEquipScript: |
+      hateffect HAT_EF_Niflheim_Night_Sky,false;
   - Id: 410281
     AegisName: aegis_410281
     Name: Costume Tiger Face (Middle)
@@ -185081,7 +185545,7 @@ Body:
     Type: Armor
     Locations:
       Costume_Head_Mid: true
-    Trade:
+    Trage:
       NoMail: true
       NoAuction: true
       NoGuildStorage: true
@@ -185137,7 +185601,7 @@ Body:
     Type: Armor
     Locations:
       Costume_Head_Mid: true
-    Trade:
+    Trage:
       NoDrop: true
       NoSell: true
       NoMail: true
@@ -194717,6 +195181,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -219147,6 +219613,16 @@ Body:
       NoGuildStorage: true
     ArmorLevel: 1
     View: 262
+    Script: |
+      bonus2 bExpAddRace,RC_All,5;
+  - Id: 480560
+    AegisName: C_Resurrection_Bow
+    Name: Costume Resurrection Bow
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 263
   - Id: 480565
     AegisName: C_CLB_HM_Noni
     Name: Costume Riding Noni Bag    # !todo check english name
@@ -219316,6 +219792,22 @@ Body:
       NoGuildStorage: true
     ArmorLevel: 1
     View: 279
+  - Id: 480620
+    AegisName: C_Sorcerer_Cape
+    Name: Costume Sorcerer Cape
+    Type: Armor
+    Locations:
+      Costume_Garment: true
+    ArmorLevel: 1
+    View: 280
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoSell: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
   - Id: 480627
     AegisName: C_2025RosFesta
     Name: Costume ROS 2025 Champion Coat
@@ -233603,6 +234095,8 @@ Body:
       SuperNovice: true
       Ninja: true
       KagerouOboro: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -235130,6 +235624,8 @@ Body:
       SuperNovice: true
       Ninja: true
       KagerouOboro: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -235164,6 +235660,8 @@ Body:
       SuperNovice: true
       Ninja: true
       KagerouOboro: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -235198,6 +235696,8 @@ Body:
       SuperNovice: true
       Ninja: true
       KagerouOboro: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -235232,6 +235732,8 @@ Body:
       SuperNovice: true
       Ninja: true
       KagerouOboro: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -235266,6 +235768,8 @@ Body:
       SuperNovice: true
       Ninja: true
       KagerouOboro: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -235760,6 +236264,8 @@ Body:
       Swordman: true
       Thief: true
       Wizard: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -236606,6 +237112,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -236630,6 +237138,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -236680,6 +237190,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -236703,6 +237215,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -236726,6 +237240,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -236749,6 +237265,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -236772,6 +237290,8 @@ Body:
       Novice: true
       SuperNovice: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -236917,6 +237437,65 @@ Body:
          bonus2 bIgnoreDefRaceRate,RC_Player_Human,-25;
          if (.@r>=9) {
              bonus bAspdRate,10;
+         }
+      }
+  - Id: 520055
+    AegisName: Frontier_AT_Axe
+    Name: Frontier Claw Axe    # !todo check english name
+    Type: Weapon
+    SubType: 1hAxe
+    Buy: 20
+    Weight: 3400
+    Attack: 280
+    Slots: 2
+    Jobs:
+      Druid: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    EquipLevelMin: 265
+    Refineable: true
+    Gradable: true
+    Trade:
+      NoDrop: true
+      NoTrade: true
+      NoCart: true
+      NoGuildStorage: true
+      NoMail: true
+      NoAuction: true
+    Script: |
+      .@g = getenchantgrade();
+      .@r = getrefine();
+      bonus bUnbreakableWeapon;
+      bonus bCritical,5;
+      bonus2 bSkillAtk,"AT_FERAL_CLAW",15;
+      bonus2 bSkillAtk,"AT_ALPHA_CLAW",5*(.@r/3);
+      bonus bBaseAtk,25*(.@r/2);
+      bonus bAtkRate,1*(.@r/2);
+      if (.@r>=9) {
+         bonus bCritical,15;
+         bonus bCRate,5;
+         if (.@r>=11) {
+            bonus2 bSkillAtk,"AT_ALPHA_CLAW",15;
+            if (.@r>=12) {
+               bonus2 bSkillAtk,"AT_FERAL_CLAW",20;
+               bonus2 bSkillAtk,"AT_ALPHA_CLAW",20;
+            }
+         }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         bonus bCritical,5;
+         bonus bPAtk,5;
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"AT_ALPHA_CLAW",10;
+            if (.@g>=ENCHANTGRADE_B) {
+               bonus bShortAtkRate,15;
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus bPAtk,3*(.@r/2);
+               }
+            }
          }
       }
   - Id: 530000
@@ -253993,6 +254572,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -254164,6 +254745,8 @@ Body:
       SuperNovice: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -254190,6 +254773,8 @@ Body:
       Monk: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -254376,6 +254961,8 @@ Body:
       SuperNovice: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 1
@@ -254401,6 +254988,8 @@ Body:
       SuperNovice: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 2
@@ -254426,6 +255015,8 @@ Body:
       SuperNovice: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 3
@@ -254451,6 +255042,8 @@ Body:
       SuperNovice: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 4
@@ -254476,6 +255069,8 @@ Body:
       SuperNovice: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -254811,6 +255406,8 @@ Body:
       SuperNovice: true
       Priest: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Right_Hand: true
     WeaponLevel: 5
@@ -255090,6 +255687,57 @@ Body:
                if (.@g>=ENCHANTGRADE_A) {
                   skill "ABC_CHASING_BREAK",5;
                   bonus bDelayrate,-10;
+               }
+            }
+         }
+      }
+  - Id: 590116
+    AegisName: Sky_Glacier_Mace
+    Name: Sky Glacial Scepter    # !todo check english name
+    Type: Weapon
+    SubType: Mace
+    Buy: 20
+    Weight: 1800
+    Attack: 100
+    MagicAttack: 230
+    Slots: 2
+    Jobs:
+      Karnos: true
+    Classes:
+      Fourth: true
+    Locations:
+      Right_Hand: true
+    WeaponLevel: 5
+    EquipLevelMin: 240
+    Refineable: true
+    Gradable: true
+    Script: |
+      .@g = getenchantgrade();
+      .@r = getrefine();
+      bonus bVariableCastrate,-5;
+      bonus bUnbreakableWeapon;
+      bonus2 bSkillAtk,"AT_GLACIER_SHARD",15;
+      bonus bMatk,30*(.@r/3);
+      bonus2 bMagicAtkEle,Ele_Water,2*(.@r/3);
+      bonus2 bSkillAtk,"AT_GLACIER_SHARD",5*(.@r/4);
+      if (.@r>=7) {
+         bonus2 bMagicAtkEle,Ele_Water,25;
+         if (.@r>=9) {
+            bonus bVariableCastrate,-10;
+            bonus bSMatk,5;
+            if (.@r>=11) {
+               bonus2 bSkillAtk,"AT_GLACIER_SHARD",15;
+            }
+         }
+      }
+      if (.@g>=ENCHANTGRADE_D) {
+         bonus bMatkRate,5;
+         if (.@g>=ENCHANTGRADE_C) {
+            bonus2 bSkillAtk,"AT_GLACIER_SHARD",10;
+            if (.@g>=ENCHANTGRADE_B) {
+               bonus2 bSkillAtk,"AT_GLACIER_SHARD",10;
+               if (.@g>=ENCHANTGRADE_A) {
+                  bonus bSMatk,10;
                }
             }
          }
@@ -258860,6 +259508,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -258880,6 +259530,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -258900,6 +259552,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -258920,6 +259574,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -258990,6 +259646,8 @@ Body:
       Knight: true
       Merchant: true
       Swordman: true
+      Druid: true
+      Karnos: true
     Locations:
       Both_Hand: true
     WeaponLevel: 5
@@ -272222,3 +272880,43 @@ Body:
       bonus bMaxHP,.@r*10;
       bonus2 bSkillAtk,"NW_WILD_FIRE",8+2*(.@r/3);
       bonus bBaseAtk,10*(.@r/2);
+  - Id: 1270183
+    AegisName: S_AT_Armor
+    Name: M. Alitea Shadow Armor
+    Type: ShadowGear
+    Jobs:
+      Alitea: true
+    Locations:
+      Shadow_Armor: true
+    EquipLevelMin: 200
+    Refineable: true
+  - Id: 1270184
+    AegisName: S_AT_Shoes
+    Name: M. Alitea Shadow Shoes
+    Type: ShadowGear
+    Jobs:
+      Alitea: true
+    Locations:
+      Shadow_Shoes: true
+    EquipLevelMin: 200
+    Refineable: true
+  - Id: 1270185
+    AegisName: S_AT_Earring
+    Name: M. Alitea Shadow Earring
+    Type: ShadowGear
+    Jobs:
+      Alitea: true
+    Locations:
+      Shadow_Right_Accessory: true
+    EquipLevelMin: 200
+    Refineable: true
+  - Id: 1270186
+    AegisName: S_AT_Pendant
+    Name: M. Alitea Shadow Pendant
+    Type: ShadowGear
+    Jobs:
+      Alitea: true
+    Locations:
+      Shadow_Left_Accessory: true
+    EquipLevelMin: 200
+    Refineable: true

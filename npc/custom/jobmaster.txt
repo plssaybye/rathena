@@ -14,9 +14,12 @@
 //= 1.8 Added option to disable Baby Novice Only but Baby Class can be Enabled [mazvi]
 //= 1.9 Migrate/Integrate to Global Functions Platinum Skills. [mazvi]
 //= 2.0 Added 4th class [Lemongrass]
+//= 2.1 Added 4th class Expanded (Sky Emperor)
+//= 2.2 WSM: Safe full 4th/expanded manual fallback
+//= 2.3 Added Alitea (Karnos 4th class) extended class support
 //============================================================
 
-prontera,153,193,6	script	Job Master	123,{
+prontera,145,191,5	script	Job Master	601,{
 function Get_Job_Equip;
 // Checks if the Player has the required level.
 // closes if not, returns if yes
@@ -45,17 +48,133 @@ function Is_Baby	{
 
 // Checks if the player can change to fourth class.
 // Note: This does not include the level checks.
+function	Resolve_Fourth_Job	{
+	// First try the official eaclass -> job mapping.
+	// Some rAthena/custom sources have incomplete 3rd -> 4th eaclass mapping,
+	// so the direct Class fallback below is kept as the source of truth.
+	.@job = roclass(eaclass()|EAJL_FOURTH);
+	if( .@job > 0 )
+		return .@job;
+
+	// Manual fallback: all main 4th jobs + expanded 4th jobs.
+	// Normal and transcendent 3rd classes are both allowed.
+	switch(Class) {
+		case Job_Rune_Knight:
+		case Job_Rune_Knight_T:
+			return Job_Dragon_Knight;
+
+		case Job_Mechanic:
+		case Job_Mechanic_T:
+			return Job_Meister;
+
+		case Job_Guillotine_Cross:
+		case Job_Guillotine_Cross_T:
+			return Job_Shadow_Cross;
+
+		case Job_Warlock:
+		case Job_Warlock_T:
+			return Job_Arch_Mage;
+
+		case Job_Arch_Bishop:
+		case Job_Arch_Bishop_T:
+			return Job_Cardinal;
+
+		case Job_Ranger:
+		case Job_Ranger_T:
+			return Job_Windhawk;
+
+		case Job_Royal_Guard:
+		case Job_Royal_Guard_T:
+			return Job_Imperial_Guard;
+
+		case Job_Genetic:
+		case Job_Genetic_T:
+			return Job_Biolo;
+
+		case Job_Shadow_Chaser:
+		case Job_Shadow_Chaser_T:
+			return Job_Abyss_Chaser;
+
+		case Job_Sorcerer:
+		case Job_Sorcerer_T:
+			return Job_Elemental_Master;
+
+		case Job_Sura:
+		case Job_Sura_T:
+			return Job_Inquisitor;
+
+		case Job_Minstrel:
+		case Job_Minstrel_T:
+			return Job_Troubadour;
+
+		case Job_Wanderer:
+		case Job_Wanderer_T:
+			return Job_Trouvere;
+
+		case Job_Star_Emperor:
+			return Job_Sky_Emperor;
+
+		case Job_Soul_Reaper:
+			return Job_Soul_Ascetic;
+
+		case Job_Kagerou:
+			return Job_Shinkiro;
+
+		case Job_Oboro:
+			return Job_Shiranui;
+
+		case Job_Rebellion:
+			return Job_Night_Watch;
+
+		case Job_Super_Novice_E:
+			return Job_Hyper_Novice;
+
+		case Job_Summoner:
+			return Job_Spirit_Handler;
+
+		case Job_Karnos:
+			return Job_Alitea;
+	}
+
+	// Last fallback for sources where Class is custom but BaseJob is still correct.
+	// This covers the 13 main class lines only; expanded lines need exact Class.
+	if( eaclass()&EAJL_THIRD ) {
+		switch(BaseJob) {
+			case Job_Knight:		return Job_Dragon_Knight;
+			case Job_Blacksmith:	return Job_Meister;
+			case Job_Assassin:	return Job_Shadow_Cross;
+			case Job_Wizard:		return Job_Arch_Mage;
+			case Job_Priest:		return Job_Cardinal;
+			case Job_Hunter:		return Job_Windhawk;
+			case Job_Crusader:	return Job_Imperial_Guard;
+			case Job_Alchemist:	return Job_Biolo;
+			case Job_Rogue:		return Job_Abyss_Chaser;
+			case Job_Sage:		return Job_Elemental_Master;
+			case Job_Monk:		return Job_Inquisitor;
+			case Job_Bard:		return Job_Troubadour;
+			case Job_Dancer:		return Job_Trouvere;
+		}
+	}
+
+	return -1;
+}
+
+// Checks if the player can change to fourth class.
+// Note: This does not include the level checks.
 function	Can_Change_Fourth	{
-	// To change to fourth class you need to be:
-	// * Transcendent Third Class
-	if( !.FourthClass )
+	// Centralized 4th/expanded 4th eligibility check.
+	if( !.FourthClass && !.AliteaClass )
 		return false; // Fourth job change disabled
-	if( (eaclass()&(EAJL_THIRD|EAJL_UPPER)) != (EAJL_THIRD|EAJL_UPPER) )
-		return false; // Not Transcendent Third Class
 	if( eaclass()&EAJL_FOURTH )
 		return false; // Already Fourth Class
-	if( roclass(eaclass()|EAJL_FOURTH) < 0 )
-		return false; // Job has no Fourth Class
+	if( Resolve_Fourth_Job() < 0 )
+		return false; // Job has no Fourth Class mapping
+	// Karnos is an extended class (no rebirth), allow it directly
+	if( Class == Job_Karnos )
+		return (.AliteaClass);
+	// Standard 4th class requires Transcendent Third Class
+	if( !.FourthClass )
+		return false;
 	return true;
 }
 
@@ -133,7 +252,10 @@ function	Job_Options	{
 	.@argcount = getargcount();
 	.@arr_size = getarraysize(getarg(0));
 	for( .@i = 1; .@i < .@argcount; .@i++) {
-		setarray getelementofarray(getarg(0), .@arr_size++),getarg(.@i);
+		.@job = getarg(.@i);
+		if( .@job <= 0 )
+			continue;
+		setarray getelementofarray(getarg(0), .@arr_size++), .@job;
 	}
 }
 
@@ -168,10 +290,33 @@ function	Job_Options	{
 		Require_Level(.Req_Third[0], .Req_Third[1]);
 		Job_Options(.@job_opt, roclass(.@eac|EAJL_THIRD));
 	}
+	// Druid -> Karnos (Alitea extended class line, not part of normal EAJL_THIRD system)
+	if( .AliteaClass && Class == Job_Druid ) {
+		Require_Level(.Req_Karnos[0], .Req_Karnos[1]);
+		Job_Options(.@job_opt, Job_Karnos);
+	}
 	if( .@fourth_possible ) {
-		// Fourth Job change (displayed below rebirth)
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(.@eac|EAJL_FOURTH));
+		// Fourth Job change (main and expanded).
+		.@fourth_job = Resolve_Fourth_Job();
+		if( .@fourth_job == Job_Spirit_Handler )
+			Require_Level(.Req_SHandler[0], .Req_SHandler[1]);
+		else if( .@fourth_job == Job_Alitea )
+			Require_Level(.Req_Alitea[0], .Req_Alitea[1]);
+		else
+			Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
+
+		if( .@fourth_job > 0 )
+			Job_Options(.@job_opt, .@fourth_job);
+		else {
+			mes .NPCName$;
+			mes "Fourth job mapping failed.";
+			mes "Class = "+Class;
+			mes "BaseJob = "+BaseJob;
+			mes "eac = "+.@eac;
+			mes "eac|FOURTH = "+(.@eac|EAJL_FOURTH);
+			mes "roclass4 = "+roclass(.@eac|EAJL_FOURTH);
+			close;
+		}
 	}
 	 
 	if (.SecondExpanded && 
@@ -185,26 +330,6 @@ function	Job_Options	{
 		}
 	}
 
-	// babies don't get to become 4th jobs
-	if (.FourthExpanded && .@eac == EAJ_REBELLION) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_NIGHT_WATCH));
-	}
-
-	if (.FourthExpanded && .@eac == EAJ_KAGEROUOBORO) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SHINKIRO_SHIRANUI));
-	}
-
-	if (.FourthExpanded && .@eac == EAJ_SUPER_NOVICE_E) {
-		Require_Level(.Req_Fourth[0], .Req_Fourth[1]);
-		Job_Options(.@job_opt, roclass(EAJ_HYPER_NOVICE));
-	}
-	
-	if (.FourthExpanded && .@eac == EAJ_SUMMONER) {
-		Require_Level(.Req_SHandler[0], .Req_SHandler[1]);
-		Job_Options(.@job_opt, roclass(EAJ_SPIRIT_HANDLER));
-	}
 
 	if (.SecondExpanded && 
 		((.@eac&(~EAJL_BABY)) == EAJ_NINJA || 		// is (Baby) Ninja
@@ -229,6 +354,8 @@ function	Job_Options	{
 				Job_Options(.@job_opt,Job_Swordman,
 					Job_Mage, Job_Archer, Job_Acolyte, Job_Merchant, Job_Thief,
 					Job_Super_Novice, Job_Taekwon, Job_Gunslinger, Job_Ninja);
+				if( .AliteaClass )
+					Job_Options(.@job_opt, Job_Druid);
 				if( .BabyNovice )
 					Job_Options(.@job_opt, Job_Baby);
 				break;
@@ -505,6 +632,7 @@ OnInit:
 	// Settings
 	.FourthClass = true;				// Enable fourth classes?
 	.FourthExpanded = true;				// Enable new expanded fourth classes: Ex. Hyper Novice, Rebellion, Shinkiro/Shiranui?
+	.AliteaClass = true;				// Enable Alitea extended class? (Novice -> Druid -> Karnos -> Alitea)
 	.ThirdClass = true;					// Enable third classes?
 	.RebirthClass = true;				// Enable rebirth classes?
 	.SecondExpanded = true;				// Enable new expanded second classes: Ex. Super Novice, Kagerou/Oboro, Rebellion?
@@ -514,7 +642,7 @@ OnInit:
 	.BabyExpanded = true;				// Enable Baby Expanded classes: Ex. Baby Ninja, Baby Taekwon, etc.
 	.BabySummoner = true;				// Enable Baby Summoner?
 	.LastJob = true;					// Enforce linear class changes?
-	.SkillPointCheck = true;			// Force player to use up all skill points?
+	.SkillPointCheck = false;			// Force player to use up all skill points?
 	.Platinum = true;					// Get platinum skills automatically?
 	.GetJobEquip = false;				// Get job equipment (mostly weapons) on job change?
 
@@ -524,6 +652,8 @@ OnInit:
 	setarray .Req_Rebirth[0],99,50;		// Minimum base level, job level to rebirth
 	setarray .Req_Third[0],99,50;		// Minimum base level, job level to change to third class
 	setarray .Req_Fourth[0],200,70;		// Minimum base level, job level to change to fourth class
+	setarray .Req_Karnos[0],99,50;		// Minimum base level, job level to change Druid -> Karnos
+	setarray .Req_Alitea[0],200,70;		// Minimum base level, job level to change to Alitea
 	setarray .Req_Exp_NJ_GS[0],99,70; 	// Minimum base level, job level to turn into Expanded Ninja and Gunslinger
 	setarray .Req_Exp_SNOVI[0],99,99; 	// Minimum base level, job level to turn into Expanded Super Novice
 	setarray .Req_SHandler[0],200,60;	// Minimum base level, job level to turn into Spirit Handler
@@ -540,4 +670,3 @@ OnInit:
 	}
 	end;
 }
-

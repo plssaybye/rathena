@@ -1,0 +1,2929 @@
+//===== Constellation Tower ==================================
+//= Script source: Community script
+//= English fixes and custom revision: [WSM]
+//============================================================
+
+
+e_tower,72,115,2	script	Oscar#Con1	4_ED_OSCAR,{
+// Entrance NPC
+	mes "[Oscar]";
+	mes "Oh, ^0000ff"+strcharinfo(0)+"^000000! Ready to begin? Then let's get started!";
+	cutin "oscar01",2;
+	next;
+// Level requirement
+		if (BaseLevel < 240){
+			mes "[Constellation Tower]";
+			mes "Your Base Level is too low.";
+			mes "You must be Base Level 240 or higher to enter.";
+			close;
+		}
+// Party-size check
+		getpartymember getcharid(1);
+		if($@partymembercount>12){
+			mes "[Constellation Tower]";
+			mes "Your party has too many members.";
+			close;
+		}
+	
+		// Quest 30059 is used for the client-side Constellation Tower quest display.
+		// Cooldown enforcement remains disabled in this script.
+		if (0) {
+			close;
+		} else {
+			.@party_id = getcharid(1);
+			.@p_name$ = getpartyname(.@party_id);
+			.@md_name$ = "Constellation Tower";
+			if (!.@party_id) {
+				mes "Please create or join a party first.";
+				close;
+			}
+			if (getcharid(0) == getpartyleader(.@party_id,2))
+				set .@menu$, "Open the Tower of Constellations:Enter the Tower of Constellations:Cancel";
+			else
+				set .@menu$, ":Enter the Tower of Constellations:Cancel";
+			switch(select(.@menu$)) {
+				case 1:
+					.@set_difficulty = select("^96be25[+] ^000000Easy Mode:^96be25[+] ^000000Normal Mode:^96be25[+] ^bea925Hard Mode:^96be25[+] ^be4d25Insane Mode");
+
+					switch (.@set_difficulty) {
+					case 1:
+						mes "[Constellation Tower]";
+						mes "Easy mode selected.";
+						mes "The original monster and boss scaling remains active.";
+						next;
+						mes "Do you want to continue?";
+						if (select("Yes:No") == 2) {
+							mes "Come back when you are ready.";
+							close;
+						}
+						.@difficulty_name$ = "Easy";
+						break;
+
+					case 2:
+						mes "[Constellation Tower]";
+						mes "Drops, EXP, and monster stats remain unchanged.";
+						dispbottom "Normal Mode? Playing it safe, are we?";
+						next;
+						mes "Do you want to continue?";
+						if (select("Yes:No") == 2) {
+							mes "I expected more from you. Try Insane Mode next time.";
+							close;
+						}
+						.@difficulty_name$ = "Normal";
+						break;
+
+					case 3:
+						mes "[Constellation Tower]";
+						mes "Hard mode selected.";
+						mes "The original monster and boss scaling remains active.";
+						dispbottom "Hard Mode? Now we are talking.";
+						next;
+						mes "Do you want to continue?";
+						if (select("Yes:No") == 2) {
+							mes "I expected more from you. Try Insane Mode next time.";
+							close;
+						}
+						.@difficulty_name$ = "Hard";
+						break;
+
+					case 4:
+						mes "[Constellation Tower]";
+						mes "Insane mode selected.";
+						mes "The original monster and boss scaling remains active.";
+						next;
+						mes "Do you want to continue?";
+						if (select("Yes:No") == 2) {
+							mes "I expected more from you.";
+							close;
+						}
+						.@difficulty_name$ = "Insane";
+						break;
+					}
+
+					.@instance = instance_create(.@md_name$);
+					if (.@instance < 0) {
+						mes "Team Name: " + .@p_name$;
+						mes "Team Leader: " + strcharinfo(0);
+						mes "^0000ff" + .@md_name$ + "^000000 - Failed to create the instance!";
+						close;
+					}
+
+					set getinstancevar('party_id, .@instance), getcharid(1);
+					set getinstancevar('difficulty, .@instance), .@set_difficulty;
+					// Difficulty is stored for labels/future rewards. Monster and boss scaling below is intentionally unchanged/brutal.
+
+					if (.@set_difficulty == 4)
+						announce "The party [ " + getpartyname(.@party_id) + " ] Notice : Difficulty has been set " + .@md_name$ + " on Insane Mode.", bc_all;
+
+					mes "[Constellation Tower]";
+					mes .@md_name$ + " has been created in " + .@difficulty_name$ + " mode.";
+					mes "Please select ^0066CCEnter Constellation Tower^000000.";
+					close;
+				case 2:
+						if(!instance_id(IM_PARTY)){
+							mes "No instance has been created yet.";
+							close;
+						}				
+						if ( getinstancevar('Win,instance_id(IM_PARTY)) ) {
+							mes "[Constellation Tower]";
+							mes "This instance has already ended.";
+							close;
+						}
+						if ( getinstancevar('start_game,instance_id(IM_PARTY)) ) {
+							mes "[Constellation Tower]";
+							mes "The instance has already started. You can no longer enter.";
+							close;
+						}
+					switch(instance_enter("Constellation Tower")) {
+						case 0:
+							// Refresh Quest ID 30059 so the client receives its quest display data.
+							if (checkquest(30059) >= 0)
+								erasequest 30059;
+							setquest 30059;
+							end;	
+						case 1:
+							mes "Only registered party members can enter "+"Constellation Tower"+".";
+							close;
+						case 2:
+							mes "The "+"Constellation Tower"+" instance does not exist.";
+							mes "The party leader has not created the instance yet.";
+							close;
+						case 3:
+							mes "Unknown error.";
+							close;
+					}
+				case 3:
+					end;	
+			}
+		}
+
+}
+
+
+// GM floor selector
+1@ch_t,46,17,3	script	Oscar#Con2	4_ED_OSCAR,{
+	if (getgmlevel() < 80) end;
+	switch(select("Start at Floor 25:Start at Floor 50:Start at Floor 75")){
+	case 1:
+		warp instance_mapname("2@ch_t"),101,72;
+		end;
+	case 2:
+		'boss_state_1 = 0;
+		'boss_state_2 = 0;
+		'boss_state_3 = 0;
+		'boss_state_4 = 0;
+		'boss_state_5 = 0;
+		'boss_floor_lv = 50;
+			callfunc("#sumper");
+		warp instance_mapname("3@ch_t"),34,90;
+		end;
+	case 3:
+		'boss_state_1 = 3;
+		'boss_state_2 = 3;
+		'boss_state_3 = 3;
+		'boss_state_4 = 3;
+		'boss_state_5 = 3;
+			callfunc("#sumper");
+
+		'boss_floor_lv = 75;
+		warp instance_mapname("3@ch_t"),34,90;	
+		end;
+		}
+	end;
+}
+
+
+1@ch_t,0,0,0	script	#TowerofConstellationsMasterConsole	-1,{
+	end;
+
+OnInstanceInit:	
+		'bull_stop=0;
+		'start_boss = 0;
+		'iceeffect=0;
+		'fireeffect=0;	
+	for(.@i=0;.@i<101;.@i++)
+		setd "'warpselect"+(.@i+1)+"F",0;
+
+	set 'map_1$, instance_mapname("1@ch_t");
+	set 'map_2$, instance_mapname("2@ch_t");
+	set 'map_3$, instance_mapname("3@ch_t");
+		'floor_LV = 0; //
+		
+		.@k = 0;
+	for(.@i = 0 ;.@i < 5 ;.@i++){
+		for(.@j = 0 ;.@j < 5 ;.@j++){
+		'point_x1[.@k] = 7 + 84*.@j ;
+		'point_y1[.@k] = 7 +86*.@i ;	
+		'point_x2[.@k] = 34 + 84*.@j ;
+		'point_y2[.@k] = 48 +86*.@i ;	
+
+		'point_start_x[.@k] = 53 + 84*.@j ;
+		'point_start_y[.@k] = 12 +86*.@i ;
+		.@k++;
+		}
+	}
+	
+	// Normal monsters per floor
+	'mob_count = 35;	
+	// MVP monsters per special floor
+	'mob_mvp_count = 3;	
+		
+
+	// Meteorite Powder drop rate
+	'droprate=10;
+
+	// Meteorite Powder item ID
+	'Fenwei= 1000372 ;
+
+	// Normal monster IDs
+	setarray 'mob_id[0],20998,20999,21000,21001,21002,21003,21004,21005,21006,21007,21008,21009,21010,21011,21012,21013,21014,21015,21016,21017,21018,21019,21020,21021,21022,21023,21024,21025,21026,21027,21028,21029,21030,21031,21032,21033,21034,21035,21036,21037,21038,21039,21040,21041,21042,21043,21044,21045,21046,21047;
+
+
+	// MVP monster IDs
+	setarray 'mvp_mob_id[0],21325,21326,21327,21328,21329,21330,21331,21332,21333,21334,21335,21336,21337,21338,21339,21340,21341,21342,21343,21344,21345,21346,21347,21348,21349,21350,21351,21352,21353,21354,21355,21356,21357,21358,21359;
+
+	// Normal monster stat scaling
+	'C_HP_mob=10;
+	'C_ATKMIN_mob=1000;
+	'C_ATKMAX_mob=1000;
+	'C_MATKMIN_mob=1000;
+	'C_MATKMAX_mob=1000;
+	'C_DEF_mob=100;
+	'C_MDEF_mob=100;
+	'C_HIT_mob=100;
+	
+	// MVP monster stat scaling
+	'C_HP_mvpmob=5;
+	'C_ATKMIN_mvpmob=1000;
+	'C_ATKMAX_mvpmob=1000;
+	'C_MATKMIN_mvpmob =1000;
+	'C_MATKMAX_mvpmob =1000;
+	'C_DEF_mvpmob=100;
+	'C_MDEF_mvpmob=100;
+	'C_HIT_mvpmob=100;
+	
+	// Naght Sieger stat modifiers
+	'N_HP_par=0;
+	'N_ATKMIN_par=0;
+	'N_ATKMAX_par=0;
+	'N_MATKMIN_par=0;
+	'N_MATKMAX_par=0;
+	'N_DEF_par=0;
+	'N_MDEF_par=0;
+	'N_HIT_par=0;	
+		
+	// Floating Ice magic attack scaling
+	$@MATKMIN_bullmob=1;
+	$@MATKMAX_bullmob=1;
+	
+	// Betelgeuse base modifiers
+	'B_HP_mvpmob=1;
+	'B_ATKMIN_mvpmob=1;
+	'B_ATKMAX_mvpmob=1;
+	'B_MATKMIN_mvpmob=1;
+	'B_MATKMAX_mvpmob=1;
+	'B_DEF_mvpmob=1;
+	'B_MDEF_mvpmob=1;
+	
+	// Betelgeuse skill magic attack scaling
+	'B_MATKMIN_skillmob=1000;
+	'B_MATKMAX_skillmob=1000;
+
+	setarray 'boss_mhp,0,15,30,45,60,75;
+	
+	setarray 'boss_atk,0,20,40,60,80,100;
+
+	setarray 'boss_heal,0,30,60,90,120,150;
+	
+	setarray 'boss_def,0,50,100,150,200,250;		
+	
+	setarray 'boss_trap,0,85,170,255,340,425;
+	end;		
+}
+function	script	#sumper	{
+			'sum_pt_1='boss_mhp['boss_state_1];
+			'sum_pt_2='boss_atk['boss_state_2];
+			'sum_pt_3='boss_heal['boss_state_3];
+			'sum_pt_4='boss_def['boss_state_4];
+			'sum_pt_5='boss_trap['boss_state_5];
+			'sum_pt = 'sum_pt_1+'sum_pt_2+'sum_pt_3+'sum_pt_4+'sum_pt_5;
+			return;
+
+}
+// Difficulty -> Betelgeuse challenge state.
+// Keeps the original brutal scaling tables, but makes Easy/Normal/Hard/Insane actually affect
+// boss_state, sum_pt, final reward boxes, healing, defense, and traps.
+function	script	#ct_default_boss_state	{
+	.@state = 2;
+
+	switch('difficulty) {
+		case 1: .@state = 1; break; // Easy
+		case 2: .@state = 2; break; // Normal
+		case 3: .@state = 3; break; // Hard
+		case 4: .@state = 5; break; // Insane
+		default:
+			if ('boss_floor_lv >= 75)
+				.@state = 3;
+			else
+				.@state = 2;
+			break;
+	}
+
+	'boss_state_1 = .@state;
+	'boss_state_2 = .@state;
+	'boss_state_3 = .@state;
+	'boss_state_4 = .@state;
+	'boss_state_5 = .@state;
+
+	callfunc("#sumper");
+	return;
+}
+
+function	script	#ct_roll_boss_state	{
+	.@min = 2;
+	.@max = 3;
+
+	switch('difficulty) {
+		case 1:
+			.@min = 1;
+			.@max = 2;
+			break;
+		case 2:
+			.@min = 2;
+			.@max = 3;
+			break;
+		case 3:
+			.@min = 3;
+			.@max = 4;
+			break;
+		case 4:
+			.@min = 5;
+			.@max = 5;
+			break;
+		default:
+			if ('boss_floor_lv >= 75) {
+				.@min = 3;
+				.@max = 5;
+			}
+			break;
+	}
+
+	if (.@min == .@max) {
+		'boss_state_1 = .@min;
+		'boss_state_2 = .@min;
+		'boss_state_3 = .@min;
+		'boss_state_4 = .@min;
+		'boss_state_5 = .@min;
+	} else {
+		'boss_state_1 = rand(.@min,.@max);
+		'boss_state_2 = rand(.@min,.@max);
+		'boss_state_3 = rand(.@min,.@max);
+		'boss_state_4 = rand(.@min,.@max);
+		'boss_state_5 = rand(.@min,.@max);
+	}
+
+	callfunc("#sumper");
+	return;
+}
+
+function	script	#25LevelAwards	{
+
+	for(.@i=0;.@i<2;.@i++){
+		makeitem 1000396,1,strnpcinfo(4),91+rand(-7,7),94+rand(-7,7);
+		}			
+	return;
+}
+
+//makeitem 1000396,1,strnpcinfo(4),91+rand(-7,7),94+rand(-7,7);
+
+function	script	#FinalAward	{
+	
+	hideonnpc instance_npcname("Betelgeuse#102");
+
+	.@x = 157;
+	.@y = 88;
+	setarray .@k,0;
+	setarray .@k1,0;
+	setarray .@k2,0;
+	for(.@i= 0;.@i<1;.@i++){
+	////next_dropitem_special -1,0,DROPEFFECT_BLUE_PILLAR;
+	makeitem 1000397,1,'map_3$,.@x+rand(-3,3),.@y+rand(-3,3);			
+		
+		}
+	.@rand = rand(5,25);
+	for(.@i= 0;.@i<.@rand;.@i++){
+		//next_dropitem_special -1,0,DROPEFFECT_BLUE_PILLAR;
+	makeitem 1000373,1,'map_3$,.@x+rand(-3,3),.@y+rand(-3,3);		
+}
+	.@rand = rand(2,35);
+	for(.@i= 0;.@i<.@rand;.@i++){
+			//next_dropitem_special -1,0,DROPEFFECT_BLUE_PILLAR;
+	makeitem 1000372,1,'map_3$,.@x+rand(-3,3),.@y+rand(-3,3);	
+}
+	
+	for(.@i=0;.@i<'sum_pt/100+1;.@i++){		
+		enablenpc instance_npcname("#win_"+(1+.@i));
+	}
+	return;
+}
+
+function	script	get_item	{
+	// Random Meteorite Powder drop
+	if(rand(100)<'droprate) getitem 1000372,1;
+	return;
+}
+
+function	script	Con_mvp_Monster	{
+	.@mvp_UID = getarg(0);
+	.@level= getarg(1);
+	getunitdata .@mvp_UID,.@por_arr;
+	.@MAXHP=.@por_arr[3];
+	.@ATKMIN=.@por_arr[33];
+	.@ATKMAX=.@por_arr[34];
+	.@MATKMIN=.@por_arr[35];
+	.@MATKMAX=.@por_arr[36];
+	.@DEF=.@por_arr[37];
+	.@MDEF=.@por_arr[38];
+	.@HIT=.@por_arr[39];
+	
+	setunitdata .@mvp_UID,UMOB_MAXHP,.@MAXHP*('C_HP_mvpmob+.@level);
+	setunitdata .@mvp_UID,UMOB_ATKMIN,.@ATKMIN+('C_ATKMIN_mvpmob+.@level*100);
+	setunitdata .@mvp_UID,UMOB_ATKMAX,.@ATKMAX+('C_ATKMAX_mvpmob+.@level*100);
+	setunitdata .@mvp_UID,UMOB_MATKMIN,.@MATKMIN+('C_MATKMIN_mvpmob+.@level*100);
+	setunitdata .@mvp_UID,UMOB_MATKMAX,.@MATKMAX+('C_MATKMAX_mvpmob+.@level*100);
+	
+	setunitdata .@mvp_UID,UMOB_DEF,.@DEF+('C_DEF_mvpmob+.@level*15);
+	setunitdata .@mvp_UID,UMOB_MDEF,.@MDEF+('C_MDEF_mvpmob+.@level*15);
+	setunitdata .@mvp_UID,UMOB_HIT,.@HIT+('C_HIT_mvpmob+.@level*15);
+	return;
+}
+
+function	script	better_Monster	{
+	.@mob_UID = getarg(0);
+	.@level= getarg(1);
+	getunitdata .@mob_UID,.@por_arr;
+	.@MAXHP=.@por_arr[3];
+	.@ATKMIN=.@por_arr[33];
+	.@ATKMAX=.@por_arr[34];
+	.@MATKMIN=.@por_arr[35];
+	.@MATKMAX=.@por_arr[36];
+	.@DEF=.@por_arr[37];
+	.@MDEF=.@por_arr[38];
+	.@HIT=.@por_arr[39];
+	
+	setunitdata .@mob_UID,UMOB_MODE,12437;
+	setunitdata .@mob_UID,UMOB_MAXHP,.@MAXHP*('C_HP_mob+.@level);
+	setunitdata .@mob_UID,UMOB_ATKMIN,.@ATKMIN+('C_ATKMIN_mob+.@level*100);
+	setunitdata .@mob_UID,UMOB_ATKMAX,.@ATKMAX+('C_ATKMAX_mob+.@level*100);
+	setunitdata .@mob_UID,UMOB_MATKMIN,.@MATKMIN+('C_MATKMIN_mob+.@level*100);
+	setunitdata .@mob_UID,UMOB_MATKMAX,.@MATKMAX+('C_MATKMAX_mob+.@level*100);
+	
+	setunitdata .@mob_UID,UMOB_DEF,.@DEF+('C_DEF_mob+.@level*15);
+	setunitdata .@mob_UID,UMOB_MDEF,.@MDEF+('C_MDEF_mob+.@level*15);
+	setunitdata .@mob_UID,UMOB_HIT,.@HIT+('C_HIT_mob+.@level*15);
+	setunitdata .@mob_UID,UMOB_DAMAGETAKEN,(100-(.@level/10)*10);
+		
+	return;
+}
+
+function	script	1st floor magical object deployment	{
+	.@level = getarg(0); // Floor level
+	.@mob_count = getarg(1); // Number of monsters
+	.@label$ = getarg(2);
+	.@floor = .@level % 25 ;
+	for(.@i=0;.@i < .@mob_count;.@i++){
+			areamonster 'map_1$,'point_x1[.@floor],'point_y1[.@floor],'point_x2[.@floor],'point_y2[.@floor],"--ja--",'mob_id[rand(getarraysize('mob_id))],1,.@label$;
+			better_Monster($@mobid[0],.@level);
+		}
+		return;
+}
+
+function	script	1st floor MVP magic item deployment	{
+	.@level = getarg(0); // Floor level
+	.@mob_count = getarg(1); // Number of monsters
+	.@label$ = getarg(2);
+	.@floor = .@level % 25 ;
+	for(.@i=0;.@i < .@mob_count;.@i++){
+			areamonster 'map_1$,'point_x1[.@floor],'point_y1[.@floor],'point_x2[.@floor],'point_y2[.@floor],"--ja--",'mvp_mob_id[rand(getarraysize('mvp_mob_id))],1,.@label$;
+			better_Monster($@mobid[0],.@level);
+		}
+		return;
+}
+
+
+
+// Core Functions
+//============================================================
+
+1@ch_t,0,0,0	script	#1F_Controller	-1,{
+	end;
+	
+OnInstanceInit:	
+		callfunc "1st floor magical object deployment",0,'mob_count,instance_npcname("#1F_Controller")+"::OnMyMobDead";
+		sleep 10000;
+		mapannounce strnpcinfo(4), "Constellation Tower has begun. Defeat all monsters on Floor 1 to unlock the next floor.",bc_map,"0xffff00";
+	end;
+	
+OnMyMobDead:
+	set .@mob_dead_num,mobcount('map_1$,instance_npcname("#1F_Controller")+"::OnMyMobDead");
+	if (.@mob_dead_num < 1) {
+		initnpctimer;
+	}
+	else
+		mapannounce 'map_1$, "Monsters remaining on Floor 1: " + .@mob_dead_num,bc_map,"0x00ff99";
+	end;
+	
+OnTimer1000:
+	mapannounce 'map_1$, "All monsters on Floor 1 have been defeated.",bc_map,"0xffff00";
+	donpcevent instance_npcname("1FJumping Device")+"::OnEnable";
+	stopnpctimer;
+	end;
+}
+
+
+
+1@ch_t,0,0,0	script	0FJumping Device	-1,{
+	.@floorcount=atoi(replacestr(strnpcinfo(0),"FJumping Device",""));
+	if(.@floorcount== 75){
+		'boss_state_1 = 3;
+		'boss_state_2 = 3;
+		'boss_state_3 = 3;
+		'boss_state_4 = 3;
+		'boss_state_5 = 3;
+	'boss_floor_lv = 75;
+		warp 'map_3$,31,16;
+		end;
+	}
+	else if(.@floorcount>=25 && .@floorcount<50){
+		.@floorwarp = .@floorcount -25;
+	}
+	else if(.@floorcount>=50 && .@floorcount<75){
+		.@floorwarp = .@floorcount -50;
+		}
+	else if(.@floorcount<25){
+		.@floorwarp = .@floorcount;
+	}
+	
+	switch(.@floorcount){
+	
+	case 25:
+		.@name$ = "Challenge ^ff0000Naght Sieger^000000";
+		break;
+	case 50:
+		.@name$ = "Challenge ^ff0000Bebe^000000";
+		break;
+	default:
+		.@name$ = "";
+		break;
+	}		
+	switch(getd("'warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""))){
+		case 0:
+			if (getcharid(0) == getpartyleader(getcharid(1),2)){
+				mes "[Floor Jump Device]";
+				switch(select("Proceed to the next floor","Use ^ff0000"+.@floorcount+" Meteorite Powder^000000 to skip ahead",.@name$)){
+				case 1:
+					setd "'use_warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""),1;
+					setd "'warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""),1;
+					if(.@floorcount==25){
+						for(.@i=1;.@i<=25;.@i++){
+							if(getd("'use_warpselect"+.@i+"F"))
+							hideonnpc instance_npcname(.@i+"FJumping Device");
+						}
+					}
+					if(.@floorcount==50){
+						for(.@i=26;.@i<=50;.@i++){
+						if(getd("'use_warpselect"+.@i+"F"))
+						hideonnpc instance_npcname(.@i+"FJumping Device");
+						}			
+					}
+					if(.@floorcount==75){
+						for(.@i=51;.@i<=75;.@i++){
+						if(getd("'use_warpselect"+.@i+"F"))
+						hideonnpc instance_npcname(.@i+"FJumping Device");
+						}
+					
+					}
+
+					if(.@floorcount==25 || .@floorcount==50 || .@floorcount==75){
+						mapwarp 'map_1$,'map_1$,'point_start_x[.@floorwarp],'point_start_y[.@floorwarp];
+						if(!'start_game)'start_game = 1;
+					}
+					else {
+					warp 'map_1$,'point_start_x[.@floorwarp],'point_start_y[.@floorwarp];
+					}
+					callfunc "1st floor magical object deployment",.@floorwarp,'mob_count,instance_npcname(strnpcinfo(0))+"::OnMyMobDead";
+
+					// The 23F device sends the party into Floor 24.
+					if (.@floorcount == 23)
+						mapannounce 'map_1$, "Notice: Floor 24 has been reached. The entrance will close after this floor. Party members who have not entered should join now.",bc_map,"0xffff00";
+					
+
+					if((.@floorcount%10)==4 || (.@floorcount%10)==9){
+					callfunc "1st floor MVP magic item deployment",.@floorwarp,'mob_mvp_count,instance_npcname(strnpcinfo(0))+"::OnMyMVPMobDead";
+					}
+					
+					end;
+				case 2:
+					if(countitem('Fenwei)>=.@floorcount){
+						delitem 'Fenwei,.@floorcount;
+						setd "'use_warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""),1;
+						setd "'warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""),2;	
+		
+					if(.@floorcount==25){
+						for(.@i=1;.@i<=25;.@i++){
+							if(getd("'use_warpselect"+.@i+"F"))
+							hideonnpc instance_npcname(.@i+"FJumping Device");
+						}
+					}
+					if(.@floorcount==50){
+						for(.@i=26;.@i<=50;.@i++){
+						if(getd("'use_warpselect"+.@i+"F"))
+						hideonnpc instance_npcname(.@i+"FJumping Device");
+						}
+					
+					}
+					
+					if(.@floorcount==75){
+						for(.@i=51;.@i<=75;.@i++){
+						if(getd("'use_warpselect"+.@i+"F"))
+						hideonnpc instance_npcname(.@i+"FJumping Device");
+						}
+					
+					}
+					
+					if(.@floorcount==25 || .@floorcount==50 || .@floorcount==75 ){
+						.@floorwarp = 5-.@floorwarp%5 + .@floorwarp;	
+						mapwarp 'map_1$,'map_1$,'point_start_x[.@floorwarp-1],'point_start_y[.@floorwarp-1];
+						if(!'start_game)'start_game = 1;
+					}
+					else {
+						.@floorwarp = 5-.@floorwarp%5 + .@floorwarp;	
+						warp 'map_1$,'point_start_x[.@floorwarp-1],'point_start_y[.@floorwarp-1];
+					}	
+
+						callfunc "1st floor magical object deployment",.@floorwarp-1,'mob_count,instance_npcname(strnpcinfo(0))+"::OnMyMobDead";
+					callfunc "1st floor MVP magic item deployment",.@floorwarp-1,'mob_mvp_count,instance_npcname(strnpcinfo(0))+"::OnMyMVPMobDead";
+
+						end;
+					}
+					else {
+						mes "Insufficient Meteorite Powder.";
+						close;
+						}
+				case 3:
+					setd "'warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""),3;
+					
+						switch(.@floorcount){
+							case 25:
+								warp 'map_2$,101,72;
+								break;
+							case 50:
+								'boss_floor_lv = 50;
+								warp 'map_3$,31,16;
+								break;
+							default:
+								break;
+							}
+					if(!'start_game)'start_game = 1;
+					end;
+				
+				}
+			}
+			else 
+				mes "Only the party leader can choose the route.";
+				end;
+	case 1:
+			warp 'map_1$,'point_start_x[.@floorwarp],'point_start_y[.@floorwarp];
+		end;
+	case 2:
+		.@floorwarp = 5-.@floorwarp%5 + .@floorwarp;	
+		warp 'map_1$,'point_start_x[.@floorwarp-1],'point_start_y[.@floorwarp-1];
+
+		end;
+	case 3:
+						switch(.@floorcount){
+	
+							case 25:
+													warp 'map_2$,101,72;
+								break;
+							case 50:
+													warp 'map_3$,31,16;
+								break;
+							default:
+								break;
+							}
+		end;	
+	}
+	
+	end;
+	
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+	
+OnEnable:
+	enablenpc instance_npcname(strnpcinfo(0));
+	end;
+OnMyMVPMobDead:
+	callfunc "get_item";
+		end;
+OnMyMobDead:
+	callfunc "get_item";
+	.@floorcount=atoi(replacestr(strnpcinfo(0),"FJumping Device",""));
+	
+	if(getd("'warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""))==1)
+		set .@level, .@floorcount + 1;
+	if(getd("'warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""))==2)
+		set .@level,5-.@floorcount%5 + atoi(replacestr(strnpcinfo(0),"FJumping Device",""));
+	
+	
+	set .@mob_dead_num,mobcount('map_1$,instance_npcname(strnpcinfo(0))+"::OnMyMobDead");
+	if (.@mob_dead_num < 1) {
+		initnpctimer;
+	}
+	else
+		mapannounce 'map_1$, "Monsters remaining on Floor "+.@level+": "+.@mob_dead_num,bc_map,"0x00ff99";
+	end;
+	
+OnTimer1000:
+	if(getd("'warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""))==1)
+		set .@level, atoi(replacestr(strnpcinfo(0),"FJumping Device","")) + 1;
+	if(getd("'warpselect"+replacestr(strnpcinfo(0),"Jumping Device",""))==2)
+		set .@level,5-atoi(replacestr(strnpcinfo(0),"FJumping Device",""))%5 + atoi(replacestr(strnpcinfo(0),"FJumping Device",""));
+	
+	mapannounce strnpcinfo(4), "All monsters on Floor "+.@level+" have been defeated.",bc_map,"0xffff00";
+	donpcevent instance_npcname(.@level+"FJumping Device")+"::OnEnable";
+	stopnpctimer;
+	end;
+}
+
+1@ch_t,12,52,0	duplicate(0FJumping Device)	1FJumping Device	10007
+1@ch_t,96,52,0	duplicate(0FJumping Device)	2FJumping Device	10007
+1@ch_t,184,52,0	duplicate(0FJumping Device)	3FJumping Device	10007
+1@ch_t,270,52,0	duplicate(0FJumping Device)	4FJumping Device	10007
+1@ch_t,354,52,0	duplicate(0FJumping Device)	5FJumping Device	10007
+1@ch_t,12,138,0	duplicate(0FJumping Device)	6FJumping Device	10007
+1@ch_t,96,138,0	duplicate(0FJumping Device)	7FJumping Device	10007
+1@ch_t,184,138,0	duplicate(0FJumping Device)	8FJumping Device	10007
+1@ch_t,270,138,0	duplicate(0FJumping Device)	9FJumping Device	10007
+1@ch_t,354,138,0	duplicate(0FJumping Device)	10FJumping Device	10007
+1@ch_t,12,224,0	duplicate(0FJumping Device)	11FJumping Device	10007
+1@ch_t,96,224,0	duplicate(0FJumping Device)	12FJumping Device	10007
+1@ch_t,184,224,0	duplicate(0FJumping Device)	13FJumping Device	10007
+1@ch_t,270,224,0	duplicate(0FJumping Device)	14FJumping Device	10007
+1@ch_t,354,224,0	duplicate(0FJumping Device)	15FJumping Device	10007
+1@ch_t,12,310,0	duplicate(0FJumping Device)	16FJumping Device	10007
+1@ch_t,96,310,0	duplicate(0FJumping Device)	17FJumping Device	10007
+1@ch_t,184,310,0	duplicate(0FJumping Device)	18FJumping Device	10007
+1@ch_t,270,310,0	duplicate(0FJumping Device)	19FJumping Device	10007
+1@ch_t,354,310,0	duplicate(0FJumping Device)	20FJumping Device	10007
+1@ch_t,12,396,0	duplicate(0FJumping Device)	21FJumping Device	10007
+1@ch_t,96,396,0	duplicate(0FJumping Device)	22FJumping Device	10007
+1@ch_t,184,396,0	duplicate(0FJumping Device)	23FJumping Device	10007
+1@ch_t,270,396,0	duplicate(0FJumping Device)	24FJumping Device	10007
+1@ch_t,354,396,0	duplicate(0FJumping Device)	25FJumping Device	10007
+
+
+1@ch_t,12,52,0	duplicate(0FJumping Device)	26FJumping Device	10007
+1@ch_t,96,52,0	duplicate(0FJumping Device)	27FJumping Device	10007
+1@ch_t,184,52,0	duplicate(0FJumping Device)	28FJumping Device	10007
+1@ch_t,270,52,0	duplicate(0FJumping Device)	29FJumping Device	10007
+1@ch_t,354,52,0	duplicate(0FJumping Device)	30FJumping Device	10007
+1@ch_t,12,138,0	duplicate(0FJumping Device)	31FJumping Device	10007
+1@ch_t,96,138,0	duplicate(0FJumping Device)	32FJumping Device	10007
+1@ch_t,184,138,0	duplicate(0FJumping Device)	33FJumping Device	10007
+1@ch_t,270,138,0	duplicate(0FJumping Device)	34FJumping Device	10007
+1@ch_t,354,138,0	duplicate(0FJumping Device)	35FJumping Device	10007
+1@ch_t,12,224,0	duplicate(0FJumping Device)	36FJumping Device	10007
+1@ch_t,96,224,0	duplicate(0FJumping Device)	37FJumping Device	10007
+1@ch_t,184,224,0	duplicate(0FJumping Device)	38FJumping Device	10007
+1@ch_t,270,224,0	duplicate(0FJumping Device)	39FJumping Device	10007
+1@ch_t,354,224,0	duplicate(0FJumping Device)	40FJumping Device	10007
+1@ch_t,12,310,0	duplicate(0FJumping Device)	41FJumping Device	10007
+1@ch_t,96,310,0	duplicate(0FJumping Device)	42FJumping Device	10007
+1@ch_t,184,310,0	duplicate(0FJumping Device)	43FJumping Device	10007
+1@ch_t,270,310,0	duplicate(0FJumping Device)	44FJumping Device	10007
+1@ch_t,354,310,0	duplicate(0FJumping Device)	45FJumping Device	10007
+1@ch_t,12,396,0	duplicate(0FJumping Device)	46FJumping Device	10007
+1@ch_t,96,396,0	duplicate(0FJumping Device)	47FJumping Device	10007
+1@ch_t,184,396,0	duplicate(0FJumping Device)	48FJumping Device	10007
+1@ch_t,270,396,0	duplicate(0FJumping Device)	49FJumping Device	10007
+1@ch_t,354,396,0	duplicate(0FJumping Device)	50FJumping Device	10007
+
+1@ch_t,12,52,0	duplicate(0FJumping Device)	51FJumping Device	10007
+1@ch_t,96,52,0	duplicate(0FJumping Device)	52FJumping Device	10007
+1@ch_t,184,52,0	duplicate(0FJumping Device)	53FJumping Device	10007
+1@ch_t,270,52,0	duplicate(0FJumping Device)	54FJumping Device	10007
+1@ch_t,354,52,0	duplicate(0FJumping Device)	55FJumping Device	10007
+1@ch_t,12,138,0	duplicate(0FJumping Device)	56FJumping Device	10007
+1@ch_t,96,138,0	duplicate(0FJumping Device)	57FJumping Device	10007
+1@ch_t,184,138,0	duplicate(0FJumping Device)	58FJumping Device	10007
+1@ch_t,270,138,0	duplicate(0FJumping Device)	59FJumping Device	10007
+1@ch_t,354,138,0	duplicate(0FJumping Device)	60FJumping Device	10007
+1@ch_t,12,224,0	duplicate(0FJumping Device)	61FJumping Device	10007
+1@ch_t,96,224,0	duplicate(0FJumping Device)	62FJumping Device	10007
+1@ch_t,184,224,0	duplicate(0FJumping Device)	63FJumping Device	10007
+1@ch_t,270,224,0	duplicate(0FJumping Device)	64FJumping Device	10007
+1@ch_t,354,224,0	duplicate(0FJumping Device)	65FJumping Device	10007
+1@ch_t,12,310,0	duplicate(0FJumping Device)	66FJumping Device	10007
+1@ch_t,96,310,0	duplicate(0FJumping Device)	67FJumping Device	10007
+1@ch_t,184,310,0	duplicate(0FJumping Device)	68FJumping Device	10007
+1@ch_t,270,310,0	duplicate(0FJumping Device)	69FJumping Device	10007
+1@ch_t,354,310,0	duplicate(0FJumping Device)	70FJumping Device	10007
+1@ch_t,12,396,0	duplicate(0FJumping Device)	71FJumping Device	10007
+1@ch_t,96,396,0	duplicate(0FJumping Device)	72FJumping Device	10007
+1@ch_t,184,396,0	duplicate(0FJumping Device)	73FJumping Device	10007
+1@ch_t,270,396,0	duplicate(0FJumping Device)	74FJumping Device	10007
+1@ch_t,354,396,0	duplicate(0FJumping Device)	75FJumping Device	10007
+	
+1@ch_t,12,52,0	duplicate(0FJumping Device)	76FJumping Device	10007
+1@ch_t,96,52,0	duplicate(0FJumping Device)	77FJumping Device	10007
+1@ch_t,184,52,0	duplicate(0FJumping Device)	78FJumping Device	10007
+1@ch_t,270,52,0	duplicate(0FJumping Device)	79FJumping Device	10007
+1@ch_t,354,52,0	duplicate(0FJumping Device)	80FJumping Device	10007
+1@ch_t,12,138,0	duplicate(0FJumping Device)	81FJumping Device	10007
+1@ch_t,96,138,0	duplicate(0FJumping Device)	82FJumping Device	10007
+1@ch_t,184,138,0	duplicate(0FJumping Device)	83FJumping Device	10007
+1@ch_t,270,138,0	duplicate(0FJumping Device)	84FJumping Device	10007
+1@ch_t,354,138,0	duplicate(0FJumping Device)	85FJumping Device	10007
+1@ch_t,12,224,0	duplicate(0FJumping Device)	86FJumping Device	10007
+1@ch_t,96,224,0	duplicate(0FJumping Device)	87FJumping Device	10007
+1@ch_t,184,224,0	duplicate(0FJumping Device)	88FJumping Device	10007
+1@ch_t,270,224,0	duplicate(0FJumping Device)	89FJumping Device	10007
+1@ch_t,354,224,0	duplicate(0FJumping Device)	90FJumping Device	10007
+1@ch_t,12,310,0	duplicate(0FJumping Device)	91FJumping Device	10007
+1@ch_t,96,310,0	duplicate(0FJumping Device)	92FJumping Device	10007
+1@ch_t,184,310,0	duplicate(0FJumping Device)	93FJumping Device	10007
+1@ch_t,270,310,0	duplicate(0FJumping Device)	94FJumping Device	10007
+1@ch_t,354,310,0	duplicate(0FJumping Device)	95FJumping Device	10007
+1@ch_t,12,396,0	duplicate(0FJumping Device)	96FJumping Device	10007
+1@ch_t,96,396,0	duplicate(0FJumping Device)	97FJumping Device	10007
+1@ch_t,184,396,0	duplicate(0FJumping Device)	98FJumping Device	10007
+1@ch_t,270,396,0	duplicate(0FJumping Device)	99FJumping Device	10007
+1@ch_t,354,396,0	duplicate(0FJumping Device)	100FJumping Device	10007
+
+
+
+
+
+//======================= FLOOR 25 BOSS
+
+2@ch_t,82,112,2	script	#101FShadowDust1	844,{
+	end;
+	
+OnInstanceInit:
+	donpcevent instance_npcname("#101FShadowDust")+"::OnEnable";
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Skull Tentacle",1957,1,instance_npcname("#101FShadowDust1")+"::OnMyMobDead";
+	end;
+	
+OnMyMobDead:
+	callfunc "get_item";
+	set .@map$, instance_mapname("2@ch_t");
+	set .@mob_dead_num,mobcount(.@map$,instance_npcname("#101FShadowDust1")+"::OnMyMobDead");
+	if (.@mob_dead_num < 1) {
+		mapannounce .@map$, "Mysterious voice: Who gave you the guts to step into my holy land?!",bc_map,"0xffff00";
+		donpcevent instance_npcname("#101FShadowDust")+"::OnDisable";
+		donpcevent instance_npcname("Naght Sieger")+"::OnEnable";
+	}
+	end;
+}
+
+2@ch_t,82,113,2	script	#101FShadowDust	844,{
+	end;
+	
+OnInstanceInit:
+	disablenpc instance_npcname("#101FShadowDust");
+	end;
+	
+OnDisable:
+	killmonsterall instance_mapname("2@ch_t");
+	end;
+	
+OnEnable:
+	set .@map$, instance_mapname("2@ch_t");
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"The Thorn of Purification",1961,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Restore the thorns",1959,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"The Thorn of Purification",1961,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Restore the thorns",1959,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Restore the thorns",1959,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"The Thorn of Purification",1961,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Restore the thorns",1959,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"The Thorn of Purification",1961,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+	switch(rand(1,3)) {
+	case 1:
+		areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+		break;
+	case 2:
+		areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+		break;
+	case 3:
+		areamonster instance_mapname("2@ch_t"),67,69,101,106,"The Thorn of Purification",1961,1;
+		break;
+	}
+	switch(rand(1,3)) {
+	case 1:
+		areamonster instance_mapname("2@ch_t"),67,69,101,106,"Bone Thorn",1958,1;
+		break;
+	case 2:
+		areamonster instance_mapname("2@ch_t"),67,69,101,106,"Magic of Thorn",1960,1;
+		break;
+	case 3:
+		areamonster instance_mapname("2@ch_t"),67,69,101,106,"The Thorn of Purification",1961,1;
+		break;
+	}
+	end;
+}
+
+
+
+
+2@ch_t,103,107,3	script	Naght Sieger	20996,{
+	end;
+OnInstanceInit:
+OnDisable:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+	
+OnEnable:
+	sleep 5000;
+	enablenpc instance_npcname(strnpcinfo(0));
+	initnpctimer;
+	npctalk "[Naght Sieger]: Well, well... guests? I hope you came prepared to die. If not, it is already too late!";
+	end;
+OnTimer5500:
+	npctalk "[Naght Sieger]: I can smell your fear and hear your exhausted breathing. Watching a human still reach for victory is truly exciting.";
+	end;
+OnTimer10500:
+	npctalk "[Naght Sieger]: I should praise your courage... Very well. I will play with you first. Hahahahaha!";
+	end;
+	
+OnTimer15500:
+	npctalk "[Naght Sieger]: I especially enjoy the panic on human faces as they flee in every direction.";
+	end;
+OnTimer20500:	
+	npctalk "[Naght Sieger]: But now it is my turn. This game is over.";
+	stopnpctimer;
+	npcspeed 150;
+	setunitdata getnpcid(0), UNPC_CLASS, 20996;
+	unitwalk getnpcid(0,instance_npcname("Naght Sieger")),95,97,instance_npcname(strnpcinfo(0))+"::OnBOSS";
+	end;
+
+OnBOSS:
+	donpcevent instance_npcname("#25F_BOSS")+"::OnEnable";	
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;	
+}
+
+2@ch_t,2,3,4	script	#25F_BOSS	-1,{
+	end;
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+OnEnable:
+	
+	enablenpc instance_npcname(strnpcinfo(0));
+	initnpctimer;
+	monster instance_mapname(strnpcinfo(4)),95,97,"Naght Sieger",20996,1,instance_npcname(strnpcinfo(0))+"::OnMyMobDead";
+	'Boss_25_UID = $@mobid[0];
+	getunitdata 'Boss_25_UID,.@por_arr;
+	.@MAXHP=.@por_arr[3];
+	.@ATKMIN=.@por_arr[33];
+	.@ATKMAX=.@por_arr[34];
+	.@MATKMIN=.@por_arr[35];
+	.@MATKMAX=.@por_arr[36];
+	.@DEF=.@por_arr[37];
+	.@MDEF=.@por_arr[38];
+	.@HIT=.@por_arr[39];
+	
+	setunitdata 'Boss_25_UID,UMOB_MAXHP,.@MAXHP+('N_HP_par);
+	setunitdata 'Boss_25_UID,UMOB_ATKMIN,.@ATKMIN+('N_ATKMIN_par);
+	setunitdata 'Boss_25_UID,UMOB_ATKMAX,.@ATKMAX+('N_ATKMAX_par);
+	setunitdata 'Boss_25_UID,UMOB_MATKMIN,.@MATKMIN+('N_MATKMIN_par);
+	setunitdata 'Boss_25_UID,UMOB_MATKMAX,.@MATKMAX+('N_MATKMAX_par);
+	
+	setunitdata 'Boss_25_UID,UMOB_DEF,.@DEF+('N_DEF_par);
+	setunitdata 'Boss_25_UID,UMOB_MDEF,.@MDEF+('N_MDEF_par);
+	setunitdata 'Boss_25_UID,UMOB_HIT,.@HIT+('N_HIT_par);	
+	
+	end;
+	
+OnTimer1000:
+	if (!'boss_25_die){
+		getunitdata 'Boss_25_UID,'Boss_25_data;
+		.@label$ = instance_npcname(strnpcinfo(0)) + "::OnSkillunit";
+		.@x = 'Boss_25_data[6];
+		.@y = 'Boss_25_data[7];
+		.@skill = rand(1,6);
+		.@map$=instance_mapname(strnpcinfo(4));
+		
+		switch(.@skill) {
+	case 1:
+			// Diagonal strike pattern
+			unittalk 'Boss_25_UID, "!!";
+			.@k=0;
+			
+			for(.@i = 0; .@i < 5; .@i++){
+				monster .@map$,.@x-9+2*.@i,.@y+9-2*.@i,"--ja--",3095,1,.@label$;
+				.@id[.@k] = $@mobid[0];
+				.@k++;
+				
+				monster .@map$,.@x+9-2*.@i,.@y+9-2*.@i,"--ja--",3095,1,.@label$;
+				.@id[.@k] = $@mobid[0];
+				.@k++;				
+			}
+			for(.@i = 0; .@i < 5; .@i++){		
+				monster .@map$,.@x-9+2*.@i,.@y-9+2*.@i,"--ja--",3095,1,.@label$;
+				.@id[.@k] = $@mobid[0];
+				.@k++;
+				
+				monster .@map$,.@x+9-2*.@i,.@y-9+2*.@i,"--ja--",3095,1,.@label$;
+				.@id[.@k] = $@mobid[0];
+				.@k++;					
+			}
+			
+			for(.@i = 0; .@i < 20; .@i++) {
+			setunitdata .@id[.@i], UMOB_DMGIMMUNE, 1;
+			setunitdata .@id[.@i], UMOB_CLASS, 139;
+			}
+			
+			sleep 500;
+			.@k=0;
+			for(.@i = 0; .@i < 10; .@i++){
+				
+				if(unitexists(.@id[.@k]) == true){				
+					unitskillusepos .@id[.@k],83,5,.@x-9+2*.@i,.@y+9-2*.@i,-10;
+					////unitaura .@id[.@k],1079;
+					.@k++;
+				}
+				
+			}
+			
+			for(.@i = 0; .@i < 10; .@i++){
+				
+				if(unitexists(.@id[.@k]) == true){
+					
+					unitskillusepos .@id[.@k],83,5,.@x+9-2*.@i,.@y-9+2*.@i,-10;
+					//unitaura .@id[.@k],1079;
+					.@k++;
+				}
+				
+			}
+			
+			sleep 1000;
+			break;
+		case 2:
+			// Cross-shaped attack pattern
+			unittalk 'Boss_25_UID, "!!!";
+			sleep 1000;
+			monster .@map$,.@x+3,.@y+3,"--ja--",3095,1,.@label$;
+			.@id[0] = $@mobid[0];
+			monster .@map$,.@x-3,.@y-3,"--ja--",3095,1,.@label$;
+			.@id[1] = $@mobid[0];
+			monster .@map$,.@x-3,.@y+3,"--ja--",3095,1,.@label$;
+			.@id[2] = $@mobid[0];
+			monster .@map$,.@x+3,.@y-3,"--ja--",3095,1,.@label$;
+			.@id[3] = $@mobid[0];
+			for(.@i = 0; .@i < 4; .@i++) {
+			setunitdata .@id[.@i], UMOB_DMGIMMUNE, 1;
+			setunitdata .@id[.@i], UMOB_CLASS, 139;
+			}
+			sleep 500;
+			for(.@i=0;.@i<10;.@i++){
+				if(unitexists(.@id[0]) == true)
+					unitskillusepos .@id[0],21,5,.@x+(.@i+1)*2,.@y,-5;
+				if(unitexists(.@id[1]) == true)
+					unitskillusepos .@id[1],21,5,.@x-(.@i+1)*2,.@y,-5;
+				if(unitexists(.@id[2]) == true)
+					unitskillusepos .@id[2],21,5,.@x,.@y+(.@i+1)*2,-5;
+				if(unitexists(.@id[3]) == true)
+					unitskillusepos .@id[3],21,5,.@x,.@y-(.@i+1)*2,-5;
+				sleep 10;
+			}
+			sleep 1000;
+			break;
+		case 3:
+			// Rage explosion pattern
+			unittalk 'Boss_25_UID, "Rage Explosion!!!";
+			sleep 500;
+			monster .@map$,.@x+3,.@y+3,"--ja--",3095,1,.@label$;
+			.@id[0] = $@mobid[0];
+			monster .@map$,.@x-3,.@y-3,"--ja--",3095,1,.@label$;
+			.@id[1] = $@mobid[0];
+			monster .@map$,.@x-3,.@y+3,"--ja--",3095,1,.@label$;
+			.@id[2] = $@mobid[0];
+			monster .@map$,.@x+3,.@y-3,"--ja--",3095,1,.@label$;
+			.@id[3] = $@mobid[0];
+			for(.@i = 0; .@i < 4; .@i++) {
+			setunitdata .@id[.@i], UMOB_DMGIMMUNE, 1;
+			setunitdata .@id[.@i], UMOB_CLASS, 139;
+			}
+			sleep 500;
+			for(.@i=0;.@i<5;.@i++){
+				if(unitexists(.@id[0]) == true)
+					unitskillusepos .@id[0],21,5,.@x+(.@i+1)*2,.@y,-5;
+				if(unitexists(.@id[1]) == true)
+					unitskillusepos .@id[1],21,5,.@x-(.@i+1)*2,.@y,-5;
+				if(unitexists(.@id[2]) == true)
+					unitskillusepos .@id[2],21,5,.@x,.@y+(.@i+1)*2,-5;
+				if(unitexists(.@id[3]) == true)
+					unitskillusepos .@id[3],21,5,.@x,.@y-(.@i+1)*2,-5;
+				sleep 10;
+			}
+			sleep 500;
+			if(unitexists(.@id[0]) == true)
+				unitskillusepos .@id[0],21,5,.@x+4,.@y+4,-5;
+			if(unitexists(.@id[1]) == true)
+				unitskillusepos .@id[1],21,5,.@x-4,.@y+4,-5;
+			if(unitexists(.@id[2]) == true)
+				unitskillusepos .@id[2],21,5,.@x+4,.@y-4,-5;
+			if(unitexists(.@id[3]) == true)
+				unitskillusepos .@id[3],91,5,.@x-4,.@y-4,-5;
+			sleep 1000;
+			break;
+		case 4:
+			// Diagonal flame pattern
+			unittalk 'Boss_25_UID, "!!!";
+			sleep 1000;
+			monster .@map$,.@x,.@y,"--ja--",3095,1,.@label$;
+			.@id[0] = $@mobid[0];
+			monster .@map$,.@x,.@y,"--ja--",3095,1,.@label$;
+			.@id[1] = $@mobid[0];
+			monster .@map$,.@x,.@y,"--ja--",3095,1,.@label$;
+			.@id[2] = $@mobid[0];
+			monster .@map$,.@x,.@y,"--ja--",3095,1,.@label$;
+			.@id[3] = $@mobid[0];
+			for(.@i = 0; .@i < 4; .@i++) {
+				setunitdata .@id[.@i], UMOB_DMGIMMUNE, 1;
+				setunitdata .@id[.@i], UMOB_CLASS, 139;
+				setunitdata .@id[.@i], 29, 1;
+				unitskilluseid .@id[.@i], 353, 1;
+			}
+			sleep 500;
+			for(.@i = 0; .@i < 8; .@i++){
+				if(unitexists(.@id[0]) == true)
+					unitskillusepos .@id[0],18,5,.@x+(.@i+1)*2,.@y+(.@i+1)*2,-5;
+				if(unitexists(.@id[1]) == true)                    
+					unitskillusepos .@id[1],18,5,.@x+(.@i+1)*2,.@y-(.@i+1)*2,-5;
+				if(unitexists(.@id[2]) == true)                    
+					unitskillusepos .@id[2],18,5,.@x-(.@i+1)*2,.@y-(.@i+1)*2,-5;
+				if(unitexists(.@id[3]) == true)                    
+					unitskillusepos .@id[3],18,5,.@x-(.@i+1)*2,.@y+(.@i+1)*2,-5;
+				sleep 10;
+			}
+			sleep 5000;
+			break;
+		case 5:
+			break;
+		case 6:
+			// Grid attack pattern
+			sleep 1000;
+			.@k=0;
+			for(.@i = 0; .@i < 5; .@i++){			
+				for(.@j = 0; .@j < 5; .@j++){
+					monster .@map$,.@x-9+.@j*6,.@y+9-.@i*6,"--ja--",3095,1,.@label$;					
+					.@id[.@k++] = $@mobid[0];
+					
+				}
+			}
+
+			for(.@i = 0; .@i < getarraysize(.@id);
+			    .@i++) {
+				setunitdata .@id[.@i], UMOB_DMGIMMUNE, 1;
+				setunitdata .@id[.@i], UMOB_CLASS, 139;
+			}
+			.@k=0;
+			sleep 500;
+			for(.@i = 0; .@i < 5; .@i++) {
+				
+				for(.@j = 0; .@j < 5; .@j++){
+					if(unitexists(.@id[.@i]) == true)
+						unitskillusepos .@id[.@k++],483,5,.@x-9+.@j*6,.@y+9-.@i*6,-5;
+				}
+			}
+			sleep 3000;
+			break;
+		}
+		sleep 1000;
+		for(set .@i,0;.@i < getarraysize(.@id);
+		    set .@i,.@i+1) {
+			if (unitexists(.@id[.@i])) unitkill .@id[.@i];
+		}
+		if (!'boss_25_die){
+			initnpctimer;
+			end;
+		}
+		
+		end;
+		
+	OnSkillunit:
+		end;
+	
+	OnMyMobDead:
+		'boss_25_die=1;
+		killmonsterall strnpcinfo(4);
+		stopnpctimer;
+		donpcevent instance_npcname("Naght Sieger#die")+"::OnTalk";
+		donpcevent instance_npcname("The Lost Soul#101")+"::OnEnable";
+		end;
+	}
+}
+
+
+2@ch_t,95,97,3	script	Naght Sieger#die	20996,{
+	end;
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+OnTalk:
+	enablenpc instance_npcname(strnpcinfo(0));
+	initnpctimer;
+	
+OnTimer500:
+	npctalk "[Naght Sieger]: This is... impossible! I cannot be defeated!";
+	end;
+	
+OnTimer5500:
+	npctalk "[Naght Sieger]: No! My soul... my body... No, no, no!";
+	end;
+	
+OnTimer10500:
+	stopnpctimer;
+	enablenpc instance_npcname("Leticia#101");
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+2@ch_t,91,94,5	script	Leticia#101	4_4JOB_LETICIA,{
+	cutin "4job_leticia_02.png",2;
+	if ('reward25) {
+		mes "[Leticia]";
+		mes "Are you ready to move on?";
+		next;
+		switch(select("Proceed to the final area.:Leave the tower.:Cancel.")) {
+		case 1:
+			// Coming from Naght Sieger/floor 25 into the final route.
+			// Mark this as the floor-50 Betelgeuse challenge so contribution and reward scaling work.
+			if ('boss_floor_lv <= 0)
+				'boss_floor_lv = 50;
+			cutin "",255;
+			warp instance_mapname("3@ch_t"),34,90;
+			end;
+		case 2:
+			cutin "",255;
+			warp "alberta",220,53;
+			end;
+		case 3:
+			close2;
+			cutin "",255;
+			end;
+		}
+	}
+	mes "[Leticia]";
+	mes "The one you left behind is still here.";
+	next;
+	mes "[Leticia]";
+	mes "Take one of these rewards. I do not need it.";
+	next;
+	mes "[Leticia]";
+	mes "Pick up the reward near me, then talk to me again when you are ready to continue.";
+	close2;
+	callfunc "#25LevelAwards";
+	'reward25 = 1;
+	cutin "",255;
+	end;
+OnInstanceInit:
+	'reward25 = 0;
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+
+
+
+2@ch_t,103,106,2	script	The Lost Soul#101	796,{
+	if (checkweight(1201,1) == 0) {
+		mes "You are carrying too much. Make some room in your inventory and return.";
+		close;
+	}
+	mes "[The Lost Soul]";
+	mes "You are the one who saved us from the evil Naght Sieger, aren't you?";
+	next;
+	mes "[The Lost Soul]";
+	mes "Thank you. We can finally leave this cold, dark place and move on in peace.";
+	next;
+	if ((countitem(13412) > 0) && (countitem(13413) > 0)) {
+		mes "[The Lost Soul]";
+		mes "Hey, you're carrying the relics of Naght Sieger.";
+		next;
+		mes "[The Lost Soul]";
+		mes "Those are one-handed swords. I can combine them into a two-handed sword as thanks for freeing us.";
+		next;
+			switch(select("Combine them into a two-handed sword.:No, thank you.")) {
+	case 1:
+			mes "[The Lost Soul]";
+			mes "Any refinement levels and inserted cards will be lost. Do you still want me to continue?";
+			next;
+				switch(select("Continue with the fusion.:Cancel.")) {
+		case 1:
+				mes "[The Lost Soul]";
+				mes "Very well. I will fuse them into a two-handed sword.";
+				next;
+				delitem 13412,1;
+				//Twin_Edge_B
+				delitem 13413,1;
+				//Twin_Edge_R
+				getitem 1185,1;
+				//Violet_Fear
+				break;
+			case 2:
+				mes "[The Lost Soul]";
+				mes "I understand. Perhaps caution is wiser.";
+				next;
+				break;
+			}
+			break;
+		case 2:
+			mes "[The Lost Soul]";
+			mes "I understand. Perhaps caution is wiser.";
+			next;
+			break;
+		}
+	}
+	mes "[The Lost Soul]";
+	mes "I wish we could speak longer... but I must go now.";
+	next;
+	mes "[The Lost Soul]";
+	mes "Farewell, young adventurer. May fortune always be with you.";
+	close;
+	end;
+	
+OnInstanceInit:
+	disablenpc instance_npcname("The Lost Soul#101");
+	end;
+	
+OnEnable:
+	enablenpc instance_npcname("The Lost Soul#101");
+	end;
+	
+}
+
+
+
+
+// Level 102
+//============================================================
+3@ch_t,45,89,2	script	The source of life#F1	844,{
+	mes "^0066ffYou drink from the pure spring and feel your strength return.^000000";
+	heal (MaxHp-Hp),(MaxSp-Sp);
+	close;
+	
+OnInstanceInit:
+	donpcevent instance_npcname("The source of life#F2")+"::OnEnable";
+	end;
+}
+
+3@ch_t,45,89,2	script	The source of life#F2	844,{
+	end;
+	
+OnEnable:
+	specialeffect EF_BUBBLE;
+	initnpctimer;
+	end;
+	
+OnTimer2000:
+	stopnpctimer;
+	donpcevent instance_npcname("The source of life#F3")+"::OnEnable";
+	end;
+}
+
+3@ch_t,45,89,2	script	The source of life#F3	844,{
+	end;
+	
+OnEnable:
+	specialeffect EF_BUBBLE;
+	initnpctimer;
+	end;
+	
+OnTimer2000:
+	stopnpctimer;
+	donpcevent instance_npcname("The source of life#F2")+"::OnEnable";
+	end;
+}
+
+3@ch_t,32,100,0	script	#BossRoomEntrance	45,2,2,{
+	warp instance_mapname(strnpcinfo(4)),155,64;
+	end;
+OnInstanceInit:
+	disablenpc instance_npcname("#BossRoomEntrance");
+	end;
+}
+
+
+
+	
+
+
+
+3@ch_t,39,90,2	script	Oscar#Con3	4_ED_OSCAR,{
+	cutin "oscar01",2;
+	mes "[Oscar]";
+	mes "Offer ^ff000020 Meteorite Powder^000000 to the altar.";
+	mes "This randomly strengthens one of ^ff0000Betelgeuse's attributes^000000.";
+	mes "A higher challenge rating unlocks better reward boxes.";
+	next;
+Challenge1:
+	if('boss_stats_end){
+			callsub sub_show;
+	cutin "oscar01",255;
+	close;
+	}
+	if(getcharid(0)!= getpartyleader(getcharid(1),2)){
+	mes "Only the party leader can configure the challenge.";
+	close2;
+	cutin "oscar01",255;
+	end;
+	}
+
+Challenge:
+	callsub sub_show;
+	if(select("Offer Meteorite Powder:Start the challenge")==2){
+		// If the player goes to the final area from Leticia/floor 25, boss_floor_lv may still be 0.
+		// Treat it as the floor-50 Betelgeuse challenge.
+		if ('boss_floor_lv <= 0)
+			'boss_floor_lv = 50;
+
+		// If no Meteorite Powder contribution was made, apply a default challenge state
+		// based on the difficulty selected at instance creation.
+		// This fixes Insane still giving only 1 reward box / weak Betelgeuse.
+		if ('sum_pt <= 0)
+			callfunc("#ct_default_boss_state");
+
+		'boss_stats_end=1;
+		enablenpc instance_npcname("#BossRoomEntrance");
+		close2;
+		cutin "oscar01",255;
+		end;
+	}
+
+		
+	if(select("Offer ^ff000020 "+getitemname('Fenwei)+"^000000:Cancel")==2)end;
+		if(countitem('Fenwei)<20){
+		mes "You need 20 "+getitemname('Fenwei)+".";
+		close2;
+		cutin "oscar01",255;
+		end;
+		}
+		delitem 'Fenwei,20;
+
+		// Contribution now rolls boss attributes according to the selected difficulty.
+		// Easy: 1-2, Normal: 2-3, Hard: 3-4, Insane: 5.
+		if ('boss_floor_lv <= 0)
+			'boss_floor_lv = 50;
+		callfunc("#ct_roll_boss_state");
+
+		goto Challenge1;
+		end;
+	
+	goto Challenge;
+	end;
+sub_show:
+		clear;
+		mes "[Oscar]";
+		mes "Current challenge rating: [ "+'sum_pt+" PT ]";
+		for(.@i=0;.@i<5;.@i++){
+			.@index = getd("'boss_state_"+(.@i+1));
+		
+			switch(.@index){
+				case 0: setd ".@boss_bouus_"+(.@i+1)+"$","Not Open";break;
+				case 1: setd ".@boss_bouus_"+(.@i+1)+"$","X";break;
+				case 2: setd ".@boss_bouus_"+(.@i+1)+"$","XX";break;
+				case 3: setd ".@boss_bouus_"+(.@i+1)+"$","XXX";break;
+				case 4: setd ".@boss_bouus_"+(.@i+1)+"$","XXXX";break;
+				case 5: setd ".@boss_bouus_"+(.@i+1)+"$","XXXXX";break;
+			}
+			
+
+		}
+	
+		mes "1. HP: ^ff0000"+.@boss_bouus_1$+"^000000";
+		mes "2. Damage: ^ff0000"+.@boss_bouus_2$+"^000000";
+		mes "3. Healing: ^ff0000"+.@boss_bouus_3$+"^000000";
+		mes "4. Defense: ^ff0000"+.@boss_bouus_4$+"^000000";
+		mes "5. Traps: ^ff0000"+.@boss_bouus_5$+"^000000";
+
+		return;		
+	
+	
+OnInstanceInit:
+
+	'boss_stats_end=0;
+	'boss_state_1=0;
+	'boss_state_2=0;
+	'boss_state_3=0;
+	'boss_state_4=0;
+	'boss_state_5=0;
+	'lvl_stats=0;
+
+end;	
+	
+}
+
+function	script	movestart	{
+
+	if('bull_stop==1){
+	for(.@i=0;.@i<11;.@i++){
+		.x[.@i]=143+.@i*3;
+	}	
+	setarray .y[0],88;
+	setunitdata getnpcid(0), UNPC_CLASS, 2337;
+	.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIce",""));	
+	unitwarp getnpcid(0),'map_3$,.x[.@Bubbles],.y[0];		
+	end;
+	}
+	return;
+}
+
+function	script	movestartA	{
+
+	if('bull_stop==1){
+	for(.@i=0;.@i<16;.@i++){
+		.y[.@i]=65+.@i*3;
+	}	
+	setarray .x[0],156;
+	setunitdata getnpcid(0), UNPC_CLASS, 2337;
+	.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIceA",""));	
+	unitwarp getnpcid(0),'map_3$,.x[0],.y[.@Bubbles];	
+	end;
+	}
+	return;
+}
+function	script	bull_skill	{
+	.@bull_UID = getarg(0);
+	.@matk_ctr= getarg(1);	
+	getunitdata .@bull_UID,.@por_arr;
+	.@MATKMIN=.@por_arr[35];
+	.@MATKMAX=.@por_arr[36];
+	setunitdata .@bull_UID,UMOB_MODE,239009792;	
+	setunitdata .@bull_UID,UMOB_MATKMIN,.@MATKMIN+($@MATKMIN_bullmob*.@matk_ctr);
+	setunitdata .@bull_UID,UMOB_MATKMAX,.@MATKMAX+($@MATKMAX_bullmob*.@matk_ctr);
+	return;
+}
+
+3@ch_t,143,88,4	script	#FloatingIce0	2337,1,1,{
+	end;
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+OnTouch:
+	if('bull_stop==1)end;
+	if('boss_state_5 == 5 && rand(100)<5&& 'bosskilled == 2){
+		percentheal -100,0;
+	}else 
+	percentheal -15+(-3*'boss_state_5),0;
+	.map$= instance_mapname("3@ch_t");
+	getmapxy(.@map$,.@mx,.@my,BL_PC);	
+	monster .map$,.@mx,.@my,"--ja--",3095,1;
+	.@id[0] = $@mobid[0];
+	callfunc "bull_skill",.@id[0],'boss_state_5;	
+	unitskilluseid .@id[0], 353, 1;
+	if(unitexists(.@id[0]) == true)
+		if(!'iceeffect){
+	unitskillusepos .@id[0],539,5,.@mx,.@my,-10;
+	}
+	else if(!'fireeffect){
+	unitskilluseid .@id[0],2211,1,getcharid(3),-10;
+	}
+	sleep 500;
+	if (unitexists(.@id[0])) unitkill .@id[0];
+	end;
+
+OnWalkenevt1:
+	callfunc "movestart";
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIce",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0],instance_npcname(strnpcinfo(0))+"::OnWalkenevt2";	
+		}
+		if(.@Bubbles%2==1){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0],instance_npcname(strnpcinfo(0))+"::OnWalkenevt2";	
+
+		}		
+		end;
+OnWalkenevt2:
+	callfunc "movestart";
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIce",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0]-24,instance_npcname(strnpcinfo(0))+"::OnWalkenevt3";	
+		}
+		if(.@Bubbles%2==1){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0]+20,instance_npcname(strnpcinfo(0))+"::OnWalkenevt3";	
+
+		}		
+		end;
+OnWalkenevt3:
+	callfunc "movestart";
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIce",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0],instance_npcname(strnpcinfo(0))+"::OnWalkenevt4";	
+		}
+		if(.@Bubbles%2==1){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0],instance_npcname(strnpcinfo(0))+"::OnWalkenevt4";	
+
+		}		
+		end;
+
+OnWalkenevt4:
+	callfunc "movestart";
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIce",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0]+20,instance_npcname(strnpcinfo(0))+"::OnWalkenevt1";	
+		}
+		if(.@Bubbles%2==1){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0]-24,instance_npcname(strnpcinfo(0))+"::OnWalkenevt1";	
+
+		}	
+		end;
+OnEnable3:
+	donpcevent instance_npcname(strnpcinfo(0))+"::OnEna";
+	end;		
+OnEnable:
+	enablenpc instance_npcname(strnpcinfo(0));
+	donpcevent instance_npcname(strnpcinfo(0))+"::OnEna";
+	end;
+OnEna:
+	.map$= instance_mapname("3@ch_t");
+	for(.@i=0;.@i<11;.@i++){
+		.x[.@i]=143+.@i*3;
+	}
+	
+	setarray .y[0],88;
+	setunitdata getnpcid(0), UNPC_CLASS, 2337;
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIce",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0]+20,instance_npcname(strnpcinfo(0))+"::OnWalkenevt1";	
+		}
+		if(.@Bubbles%2==1){
+			unitwalk getnpcid(0),.x[.@Bubbles],.y[0]-24,instance_npcname(strnpcinfo(0))+"::OnWalkenevt1";
+		}	
+			if(!'iceeffect){
+			//unitaura getnpcid(0),1072;
+			}
+			
+			
+			if('fireeffect){
+			//unitaura getnpcid(0),0;
+			//unitaura getnpcid(0),1073;		
+			}
+	
+		end;	
+}
+
+3@ch_t,147,88,4	duplicate(#FloatingIce0)	#FloatingIce1	2337,1,1
+3@ch_t,150,88,4	duplicate(#FloatingIce0)	#FloatingIce2	2337,1,1
+3@ch_t,153,88,4	duplicate(#FloatingIce0)	#FloatingIce3	2337,1,1
+3@ch_t,156,88,4	duplicate(#FloatingIce0)	#FloatingIce4	2337,1,1
+3@ch_t,159,88,4	duplicate(#FloatingIce0)	#FloatingIce5	2337,1,1
+3@ch_t,162,88,4	duplicate(#FloatingIce0)	#FloatingIce6	2337,1,1
+3@ch_t,165,88,4	duplicate(#FloatingIce0)	#FloatingIce7	2337,1,1
+3@ch_t,168,88,4	duplicate(#FloatingIce0)	#FloatingIce8	2337,2,1   
+
+
+3@ch_t,143,88,4	script	#FloatingIceA0	2337,1,1,{
+	end;
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+OnTouch:
+	if('bull_stop==1)end;
+	if('boss_state_5 == 5 && rand(100)<5&& 'bosskilled == 2){
+		percentheal -100,0;
+		
+	
+	}else 
+	percentheal -15+(-3*'boss_state_5),0;
+	
+	.map$= instance_mapname("3@ch_t");
+	getmapxy(.@map$,.@mx,.@my,BL_PC);	
+	monster .map$,.@mx,.@my,"--ja--",3095,1;
+	.@id[0] = $@mobid[0];
+	callfunc "bull_skill",.@id[0],'boss_state_5;	
+	unitskilluseid .@id[0], 353, 1;
+	if(unitexists(.@id[0]) == true)
+		if(!'iceeffect){
+	unitskillusepos .@id[0],539,5,.@mx,.@my,-10;
+	}
+	else if(!'fireeffect){
+	unitskilluseid .@id[0],2211,1,getcharid(3),-10;
+	}
+	sleep 500;
+	if (unitexists(.@id[0])) unitkill .@id[0];
+	end;
+
+OnWalkenevt1:
+	callfunc "movestartA";
+
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIceA",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[0],.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt2";	
+		}                      
+		if(.@Bubbles%2==1){       
+			unitwalk getnpcid(0),.x[0],.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt2";	
+
+		}		
+		end;
+OnWalkenevt2:
+	callfunc "movestartA";
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIceA",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[0]-12,.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt3";	
+		}                      
+		if(.@Bubbles%2==1){       
+			unitwalk getnpcid(0),.x[0]+12,.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt3";	
+
+		}		
+		end;
+OnWalkenevt3:
+	callfunc "movestartA";
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIceA",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[0],.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt4";	
+		}                      
+		if(.@Bubbles%2==1){       
+			unitwalk getnpcid(0),.x[0],.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt4";	
+
+		}		
+		end;
+
+OnWalkenevt4:
+	callfunc "movestartA";
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIceA",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[0]+12,.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt1";	
+		}
+		if(.@Bubbles%2==1){
+			unitwalk getnpcid(0),.x[0]-12,.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt1";	
+
+		}	
+		end;
+		
+OnEnable:
+	enablenpc instance_npcname(strnpcinfo(0));
+	
+	donpcevent instance_npcname(strnpcinfo(0))+"::OnEna";
+	end;
+OnEnable3:
+	donpcevent instance_npcname(strnpcinfo(0))+"::OnEna";
+	end;
+OnEna:
+	.map$= instance_mapname("3@ch_t");
+	for(.@i=0;.@i<18;.@i++){
+		.y[.@i]=65+.@i*3;
+	}
+	
+	setarray .x[0],156;
+	setunitdata getnpcid(0), UNPC_CLASS, 2337;
+		npcspeed rand(90,400);
+		.@Bubbles=atoi(replacestr(strnpcinfo(0),"#FloatingIceA",""));
+		if(.@Bubbles%2==0){
+			unitwalk getnpcid(0),.x[0]+12,.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt1";	
+		}                              
+		if(.@Bubbles%2==1){            
+			unitwalk getnpcid(0),.x[0]-12,.y[.@Bubbles],instance_npcname(strnpcinfo(0))+"::OnWalkenevt1";	
+
+		}	
+
+			if(!'iceeffect){
+			//unitaura getnpcid(0),1072;
+
+			}
+			if('fireeffect){
+			//unitaura getnpcid(0),0;
+			//unitaura getnpcid(0),1073;
+			
+			}
+	
+		end;	
+}
+
+
+3@ch_t,156,65,4	duplicate(#FloatingIceA0)	#FloatingIceA1	2337,1,1
+3@ch_t,156,68,4	duplicate(#FloatingIceA0)	#FloatingIceA2	2337,1,1
+3@ch_t,156,71,4	duplicate(#FloatingIceA0)	#FloatingIceA3	2337,1,1
+3@ch_t,156,74,4	duplicate(#FloatingIceA0)	#FloatingIceA4	2337,1,1
+3@ch_t,156,77,4	duplicate(#FloatingIceA0)	#FloatingIceA5	2337,1,1
+3@ch_t,156,80,4	duplicate(#FloatingIceA0)	#FloatingIceA6	2337,1,1
+3@ch_t,156,83,4	duplicate(#FloatingIceA0)	#FloatingIceA7	2337,1,1
+3@ch_t,156,86,4	duplicate(#FloatingIceA0)	#FloatingIceA8	2337,1,1
+		  
+3@ch_t,156,89,4	duplicate(#FloatingIceA0)	#FloatingIceA9	2337,1,1
+3@ch_t,156,92,4	duplicate(#FloatingIceA0)	#FloatingIceA10	2337,1,1
+3@ch_t,156,95,4	duplicate(#FloatingIceA0)	#FloatingIceA11	2337,1,1
+3@ch_t,156,98,4	duplicate(#FloatingIceA0)	#FloatingIceA12	2337,1,1
+3@ch_t,156,101,4	duplicate(#FloatingIceA0)	#FloatingIceA13	2337,1,1
+3@ch_t,156,104,4	duplicate(#FloatingIceA0)	#FloatingIceA14	2337,1,1
+3@ch_t,156,107,4	duplicate(#FloatingIceA0)	#FloatingIceA15	2337,1,1
+
+
+
+
+3@ch_t,157,88,4	script	#LightMatrix	139,{
+end;
+OnInstanceInit:	
+	//unitaura getnpcid(0),1074;
+	end;
+
+}
+
+
+3@ch_t,0,0,0	script	#Opening	-1,{
+end;
+OnTalk:
+	npctalk "Betelgeuse: Finally, here we are.",instance_npcname("Betelgeuse");
+	sleep 3000;	
+	npctalk "Betelgeuse: The Word of God fills my heart!",instance_npcname("Betelgeuse");
+	sleep 3000;
+	npctalk "Betelgeuse: The power of the stars pours into me!",instance_npcname("Betelgeuse");
+	sleep 3000;
+	npctalk "Betelgeuse: The shining stream of stars!",instance_npcname("Betelgeuse");
+	sleep 3000;
+	npctalk "Betelgeuse: Free yourself from the suffering of the world. Hm. Humanity...",instance_npcname("Betelgeuse");
+	end;
+
+}
+
+3@ch_t,157,88,4	script	Betelgeuse	20994,{
+	if(getcharid(0)!= getpartyleader(getcharid(1),2)){
+		end;
+	}
+	
+	if('start_boss)end;
+	'start_boss = 1;
+	
+	if('bosskilled==3){
+		end;
+	}	
+	
+	
+	if('bosskilled==2){
+	npctalk "Betelgeuse: How exciting. I will show you my full power.";	
+	sleep2 3000;
+	goto start;
+	
+	end;
+	
+	}
+	
+	if('bosskilled==1){
+	npctalk "Betelgeuse: Interesting. Let us fight again.";	
+	sleep2 3000;
+	goto start;
+	end;
+	}
+	
+start:
+	if('bosskilled==2){
+		'bull_stop=0;
+		'iceeffect=1;
+		'fireeffect=1;
+		for(.@i=0;.@i<9;.@i++){
+			donpcevent instance_npcname("#FloatingIce"+.@i)+"::OnEnable";
+		}
+		if('sum_pt>=600){
+			for(.@i=0;.@i<16;.@i++){
+			donpcevent instance_npcname("#FloatingIceA"+.@i)+"::OnEnable";
+			}
+		}
+		
+		hideonnpc instance_npcname(strnpcinfo(0));
+		'start_boss = 0;
+		donpcevent instance_npcname("#battle_BOSS")+"::OnEnable";
+		end;
+	}
+
+	
+	if('bosskilled==1){
+		'bull_stop=0;
+		for(.@i=0;.@i<9;.@i++){
+			donpcevent instance_npcname("#FloatingIce"+.@i)+"::OnEnable";
+		}
+		
+		if('sum_pt>=600){
+			for(.@i=0;.@i<16;.@i++){
+			donpcevent instance_npcname("#FloatingIceA"+.@i)+"::OnEnable";
+			}
+		}
+		
+			hideonnpc instance_npcname(strnpcinfo(0));
+			'start_boss = 0;
+			donpcevent instance_npcname("#battle_BOSS")+"::OnEnable";
+			end;
+	}	
+	donpcevent instance_npcname("#Opening")+"::OnTalk";
+	sleep2 3000;
+	setunitdata getnpcid(0), UNPC_CLASS, 20994;		
+	// Removed unsupported UNPC_AURA on this rAthena build.
+	//unitaura getnpcid(0),1083;
+	specialeffect 900;
+	sleep 3000;
+	specialeffect 882;
+	sleep 2500;
+	specialeffect 903;
+	// Removed unsupported specialeffect 1903.
+	donpcevent instance_npcname("#Specialeffects")+"::OnEnable";
+	for(.@i=0;.@i<10;.@i++){
+	// Removed unsupported specialeffect 2138.
+	sleep 500;
+	}
+	sleep 1000;
+	// Removed unsupported specialeffect 1367.
+	// Removed unsupported UNPC_AURA reset on this rAthena build.
+	hideonnpc  instance_npcname(strnpcinfo(0));	
+	'start_boss = 0;
+	enablenpc instance_npcname("#battle_BOSS");	
+	donpcevent instance_npcname("#battle_BOSS")+"::OnEnable";
+	end;
+
+OnWalkenevt1:
+end;
+OnInstanceInit:	
+	//unitaura getnpcid(0),1083;
+	end;
+	
+	
+}
+
+3@ch_t,157,88,3	script	#Specialeffects	139,{
+end;
+OnEnable:
+
+for(.@i=0;.@i<20;.@i++){
+movenpc instance_npcname(strnpcinfo(0)),157+rand(-10,10),88+rand(-10,10);
+// Removed unsupported random specialeffect 1432-1435.
+sleep 200;
+}
+
+end;
+}
+
+function	script	last_boss	{
+	.@mvp_UID = getarg(0);
+	if(!unitexists(.@mvp_UID))return;
+	getunitdata .@mvp_UID,.@por_arr;
+	
+	setunitdata .@mvp_UID,UMOB_MAXHP,.@por_arr[UMOB_MAXHP]+('sum_pt_1*.@por_arr[UMOB_MAXHP]/100);
+	setunitdata .@mvp_UID,UMOB_ATKMIN,.@por_arr[UMOB_ATKMIN]+('sum_pt_2)*.@por_arr[UMOB_ATKMIN]/100;
+	setunitdata .@mvp_UID,UMOB_ATKMAX,.@por_arr[UMOB_ATKMAX]+('sum_pt_2)*.@por_arr[UMOB_ATKMAX]/100;
+	setunitdata .@mvp_UID,UMOB_MATKMIN,.@por_arr[UMOB_MATKMIN]+('sum_pt_2)*.@por_arr[UMOB_MATKMIN]/100;
+	setunitdata .@mvp_UID,UMOB_MATKMAX,.@por_arr[UMOB_MATKMAX]+('sum_pt_2)*.@por_arr[UMOB_MATKMAX]/100;
+	
+	setunitdata .@mvp_UID,UMOB_RES,.@por_arr[UMOB_RES]+('sum_pt_4)*.@por_arr[UMOB_RES]/100;
+	setunitdata .@mvp_UID,UMOB_MRES,.@por_arr[UMOB_MRES]+('sum_pt_4)*.@por_arr[UMOB_MRES]/100;	
+	return;
+}
+
+function	script	boss_skill	{
+	if(unitexists(getarg(0)) != true)return;
+	.@skill_UID = getarg(0);
+	.@matk_ctr= getarg(1);	
+	getunitdata .@skill_UID,.@por_arr;
+	.@MATKMIN=.@por_arr[35];
+	.@MATKMAX=.@por_arr[36];
+	setunitdata .@skill_UID,UMOB_MODE,238485504;	
+	setunitdata .@skill_UID,UMOB_MATKMIN,.@MATKMIN+('B_MATKMIN_skillmob*.@matk_ctr);
+	setunitdata .@skill_UID,UMOB_MATKMAX,.@MATKMAX+('B_MATKMAX_skillmob*.@matk_ctr);
+	setunitdata .@skill_UID,UMOB_DMGIMMUNE, 1;
+	setunitdata .@skill_UID,UMOB_CLASS, 139;
+	return;
+}
+
+
+
+
+3@ch_t,2,3,4	script	#heal_boss	-1,{
+end;
+OnTimer1000:
+	if(unitexists('BossID)){
+	
+		getunitdata 'BossID,.@arr;
+		if(.@arr[UMOB_HP] <.@arr[UMOB_MAXHP]){
+		unitskilluseid 'BossID,2051, 10,'BossID,-10;
+		setunitdata 'BossID,UMOB_HP,.@arr[UMOB_HP]+5000000*'boss_state_3;
+		}
+		setunitdata 'BossID,UMOB_ATKMIN,.@arr[UMOB_ATKMIN]+'boss_state_1*2;
+		setunitdata 'BossID,UMOB_ATKMAX,.@arr[UMOB_ATKMAX]+'boss_state_1*2;
+		setunitdata 'BossID,UMOB_MATKMIN,.@arr[UMOB_MATKMIN]+'boss_state_1*2;
+		setunitdata 'BossID,UMOB_MATKMAX,.@arr[UMOB_MATKMAX]+'boss_state_1*2;
+		initnpctimer;
+	}
+	else stopnpctimer;
+	end;
+}
+
+3@ch_t,2,3,4	script	#battle_BOSS	-1,{
+end;
+OnInstanceInit:
+	'bosskilled=0;
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+
+OnEnable:
+	
+	if('bosskilled==2){
+	
+	donpcevent instance_npcname(strnpcinfo(0))+"::OnStart3";
+	end;
+	}	
+	
+	if('bosskilled==1){	
+	donpcevent instance_npcname(strnpcinfo(0))+"::OnStart2";
+	end;
+	}
+	
+	donpcevent instance_npcname(strnpcinfo(0))+"::OnStart1";
+	end;
+
+OnStart1:
+	set .@map$,instance_mapname(strnpcinfo(4));
+	set .@killboss$, instance_npcname(strnpcinfo(0))+"::OnKillBOSS1";	
+	monster .@map$,157,88,"--ja--",20994,1,.@killboss$;
+	'BossID = $@mobid[0];
+	callfunc "last_boss",'BossID;
+	if('boss_floor_lv == 75){
+		setunitdata 'BossID,UMOB_DAMAGETAKEN,3;
+	}
+	else setunitdata 'BossID,UMOB_DAMAGETAKEN,15;
+	
+	
+	
+	'bossskill = 0;
+	'fail=0;
+	donpcevent instance_npcname("#50bossarea")+"::OnEnable";
+	initnpctimer instance_npcname("#heal_boss");
+		donpcevent instance_npcname("#AstrologicalDeathDetection")+"::OnEnable";	
+	mapannounce .@map$, "The battle against Betelgeuse's First Form has begun.",bc_map,"0xFFFF00";
+	mapannounce .@map$, "Warning: Do not let Betelgeuse remain outside the central magic circle for too long, or the battle will reset.",bc_map,"0xFFFF00";
+	initnpctimer;
+	end;
+	
+OnStart2:
+	set .@map$,instance_mapname(strnpcinfo(4));
+	set .@killboss$, instance_npcname(strnpcinfo(0))+"::OnKillBOSS2";	
+	monster .@map$,157,88,"--ja--",20994,1,.@killboss$;
+	
+	'BossID = $@mobid[0];
+	callfunc "last_boss",'BossID;	
+	if('boss_floor_lv == 75){
+		setunitdata 'BossID,UMOB_DAMAGETAKEN,3;
+	}
+	else setunitdata 'BossID,UMOB_DAMAGETAKEN,15;
+	'bossskill = 0;
+	'fail=0;
+	donpcevent instance_npcname("#def_mob_timer")+"::OnEnable";	
+	donpcevent instance_npcname("#50bossarea")+"::OnEnable";	
+	initnpctimer instance_npcname("#heal_boss");
+	donpcevent instance_npcname("#AstrologicalDeathDetection")+"::OnEnable";	
+
+	mapannounce .@map$, "The battle against Betelgeuse's Second Form has begun.",bc_map,"0xFFFF00";
+	mapannounce .@map$, "Warning: Do not let Betelgeuse remain outside the central magic circle for too long, or the battle will reset.",bc_map,"0xFFFF00";	
+	initnpctimer;
+	end;	
+
+OnStart3:
+	set .@map$,instance_mapname(strnpcinfo(4));
+	set .@killboss$, instance_npcname(strnpcinfo(0))+"::OnKillBOSS3";	
+	monster .@map$,157,88,"--ja--",20994,1,.@killboss$;
+	'BossID = $@mobid[0];
+	callfunc "last_boss",'BossID;
+	if('boss_floor_lv == 75){
+		setunitdata 'BossID,UMOB_DAMAGETAKEN,3;
+	}
+	else setunitdata 'BossID,UMOB_DAMAGETAKEN,15;
+	'bossskill = 0;
+	'fail=0;
+	donpcevent instance_npcname("#50bossarea")+"::OnEnable";
+	donpcevent instance_npcname("#def_mob_timer")+"::OnEnable";	
+	initnpctimer instance_npcname("#heal_boss");
+		donpcevent instance_npcname("#AstrologicalDeathDetection")+"::OnEnable";	
+
+	mapannounce .@map$, "The battle against Betelgeuse's Third Form has begun.",bc_map,"0xFFFF00";
+	mapannounce .@map$, "Warning: Do not let Betelgeuse remain outside the central magic circle for too long, or the battle will reset.",bc_map,"0xFFFF00";	
+	initnpctimer;
+	end;	
+	
+	
+OnKillBOSS1:
+	if('fail)end;
+	'bossskill = 1;
+	'bosskilled = 1;
+	stopnpctimer instance_npcname("#heal_boss");
+	donpcevent instance_npcname("#50bossarea")+"::Onstoptime";	
+	donpcevent instance_npcname("#battle_BOSS")+"::Onstoptime";	
+	disablenpc instance_npcname("#50bossarea");
+
+	stopnpctimer;
+	set .@map$,instance_mapname(strnpcinfo(4));
+	mapannounce .@map$, "Betelgeuse's First Form has been defeated!",bc_map,"0xFFFF00";
+	hideoffnpc instance_npcname("Betelgeuse");
+	end;
+	
+OnKillBOSS2:
+	if('fail)end;
+	'bull_stop=1;
+	'bossskill = 1;
+	'bosskilled = 2;
+	stopnpctimer instance_npcname("#heal_boss");
+
+	donpcevent instance_npcname("#50bossarea")+"::Onstoptime";
+	donpcevent instance_npcname("#battle_BOSS")+"::Onstoptime";	
+	disablenpc instance_npcname("#50bossarea");	
+	
+	for(.@i=0;.@i<9;.@i++){
+	disablenpc instance_npcname("#FloatingIce"+.@i);	
+	}
+	
+	if('sum_pt>=600){
+		for(.@i=0;.@i<16;.@i++){
+			disablenpc instance_npcname("#FloatingIceA"+.@i);	
+		}
+	}
+	
+	stopnpctimer;
+	killmonsterall 'map_3$;
+	stopnpctimer instance_npcname("#def_mob_timer");
+		
+	set .@map$,instance_mapname(strnpcinfo(4));
+	mapannounce .@map$, "Betelgeuse's Second Form has been defeated!",bc_map,"0xFFFF00";
+	sleep 10000; // Delay before the next phase
+	hideoffnpc instance_npcname("Betelgeuse");	
+	end;	
+
+
+OnKillBOSS3:
+	if('fail)end;
+	'Win=1;
+	'bull_stop=1;
+	'bossskill = 1;
+	'bosskilled = 3;
+	stopnpctimer instance_npcname("#heal_boss");
+
+	donpcevent instance_npcname("#50bossarea")+"::Onstoptime";	
+	donpcevent instance_npcname("#battle_BOSS")+"::Onstoptime";	
+	disablenpc instance_npcname("#50bossarea");
+	for(.@i=0;.@i<9;.@i++){
+	disablenpc instance_npcname("#FloatingIce"+.@i);	
+	}
+	
+	if('sum_pt>=600){
+		for(.@i=0;.@i<16;.@i++){
+			disablenpc instance_npcname("#FloatingIceA"+.@i);	
+		}
+	}
+	stopnpctimer;
+	killmonsterall 'map_3$;
+	stopnpctimer instance_npcname("#def_mob_timer");
+
+	set .@map$,instance_mapname(strnpcinfo(4));
+
+	disablenpc instance_npcname("Betelgeuse");	
+	disablenpc instance_npcname("#50bossarea");	
+	enablenpc instance_npcname("Betelgeuse#102");	
+	enablenpc instance_npcname("Oscar#102");	
+	enablenpc instance_npcname("Leticia#102");	
+	donpcevent instance_npcname("#talk_ctr")+"::OnEnable";	
+
+	end;
+	
+Onstoptime:
+	stopnpctimer;
+	end;
+
+
+OnTimer3000:
+	if (!'bossskill){
+	getunitdata 'BossID,'BOSSdata;
+	.@label$ = instance_npcname(strnpcinfo(0)) + "::OnSkillunit";
+	.@x = 'BOSSdata[6];
+	.@y = 'BOSSdata[7];
+	'bossx = 'BOSSdata[6];
+	'bossy = 'BOSSdata[7];
+	.@skill = rand(1,7);
+	
+	
+	set .@map$,instance_mapname(strnpcinfo(4));
+
+	switch(.@skill) {
+	case 1:  //
+		unittalk 'BossID, "Meteor Drop!!!";
+		.@k=0;		
+		for(.@i = 0; .@i < 5; .@i++){
+			monster .@map$,.@x-9+2*.@i,.@y+9-2*.@i,"--ja--",3095,1,.@label$;
+			
+			.@id[.@k] = $@mobid[0];
+			callfunc "boss_skill",.@id[.@k],'boss_state_4;	
+			.@k++;
+
+			monster .@map$,.@x+9-2*.@i,.@y+9-2*.@i,"--ja--",3095,1,.@label$;
+			.@id[.@k] = $@mobid[0];
+			callfunc "boss_skill",.@id[.@k],'boss_state_4;	
+			.@k++;			
+	
+		}
+		for(.@i = 0; .@i < 5; .@i++){
+
+			monster .@map$,.@x-9+2*.@i,.@y-9+2*.@i,"--ja--",3095,1,.@label$;
+			.@id[.@k] = $@mobid[0];
+			callfunc "boss_skill",.@id[.@k],'boss_state_4;		
+			.@k++;
+
+			monster .@map$,.@x+9-2*.@i,.@y-9+2*.@i,"--ja--",3095,1,.@label$;
+			.@id[.@k] = $@mobid[0];
+			callfunc "boss_skill",.@id[.@k],'boss_state_4;		
+			.@k++;			
+
+		}		
+			
+		for(.@i = 0; .@i < 20; .@i++) {
+			unitskilluseid .@id[.@i], 353, 1;
+		}
+		
+		sleep 500;
+		.@k=0;
+		for(.@i = 0; .@i < 10; .@i++){
+		
+			if(unitexists(.@id[.@k]) == true){				
+				unitskillusepos .@id[.@k],83,5,.@x-9+2*.@i,.@y+9-2*.@i,-10;		
+				//unitaura .@id[.@k],1071;				
+				// Removed unsupported visual effect command.
+				.@k++;
+				}	
+		}
+		
+		for(.@i = 0; .@i < 10; .@i++){
+		
+			if(unitexists(.@id[.@k]) == true){				
+				unitskillusepos .@id[.@k],83,5,.@x+9-2*.@i,.@y-9+2*.@i,-10;		
+				//unitaura .@id[.@k],1071;				
+				// Removed unsupported visual effect command.
+				.@k++;
+				}	
+		}		
+		sleep 3000;
+			break;
+	case 2: //
+		unittalk 'BossID, "Haha!";
+		sleep 1000;
+		monster .@map$,.@x+3,.@y+3,"--ja--",3095,1,.@label$;
+		.@id[0] = $@mobid[0];
+			callfunc "boss_skill",.@id[0],'boss_state_4;			
+		monster .@map$,.@x-3,.@y-3,"--ja--",3095,1,.@label$;
+		.@id[1] = $@mobid[0];
+			callfunc "boss_skill",.@id[1],'boss_state_4;			
+		monster .@map$,.@x-3,.@y+3,"--ja--",3095,1,.@label$;
+		.@id[2] = $@mobid[0];
+			callfunc "boss_skill",.@id[2],'boss_state_4;			
+		monster .@map$,.@x+3,.@y-3,"--ja--",3095,1,.@label$;
+		.@id[3] = $@mobid[0];
+			callfunc "boss_skill",.@id[3],'boss_state_4;			
+
+		sleep 500;
+		for(.@i=0;.@i<10;.@i++){
+			if(unitexists(.@id[0]) == true)
+				unitskillusepos .@id[0],21,5,.@x+(.@i+1)*2,.@y,-5;
+			if(unitexists(.@id[1]) == true)
+				unitskillusepos .@id[1],21,5,.@x-(.@i+1)*2,.@y,-5;
+			if(unitexists(.@id[2]) == true)
+				unitskillusepos .@id[2],21,5,.@x,.@y+(.@i+1)*2,-5;
+			if(unitexists(.@id[3]) == true)
+				unitskillusepos .@id[3],21,5,.@x,.@y-(.@i+1)*2,-5;
+		sleep 10;
+		}
+		sleep 1000;
+		break;
+	case 3: //
+		unittalk 'BossID, "The Fury of the Storm!";
+		sleep 500;
+		monster .@map$,.@x+3,.@y+3,"--ja--",3095,1,.@label$;
+		.@id[0] = $@mobid[0];
+			callfunc "boss_skill",.@id[0],'boss_state_4;			
+		monster .@map$,.@x-3,.@y-3,"--ja--",3095,1,.@label$;
+		.@id[1] = $@mobid[0];
+			callfunc "boss_skill",.@id[1],'boss_state_4;			
+		monster .@map$,.@x-3,.@y+3,"--ja--",3095,1,.@label$;
+		.@id[2] = $@mobid[0];
+			callfunc "boss_skill",.@id[2],'boss_state_4;			
+		monster .@map$,.@x+3,.@y-3,"--ja--",3095,1,.@label$;
+		.@id[3] = $@mobid[0];
+			callfunc "boss_skill",.@id[3],'boss_state_4;			
+		sleep 500;
+		for(.@i=0;.@i<5;.@i++){
+			if(unitexists(.@id[0]) == true)
+				unitskillusepos .@id[0],5227,5,.@x+(.@i+1)*2,.@y,-5;
+			if(unitexists(.@id[1]) == true)
+				unitskillusepos .@id[1],5227,5,.@x-(.@i+1)*2,.@y,-5;
+			if(unitexists(.@id[2]) == true)
+				unitskillusepos .@id[2],5227,5,.@x,.@y+(.@i+1)*2,-5;
+			if(unitexists(.@id[3]) == true)
+				unitskillusepos .@id[3],5227,5,.@x,.@y-(.@i+1)*2,-5;
+		sleep 10;
+		}
+		sleep 500;
+			if(unitexists(.@id[0]) == true)
+				unitskillusepos .@id[0],5227,5,.@x+4,.@y+4,-5;
+			if(unitexists(.@id[1]) == true)
+				unitskillusepos .@id[1],5227,5,.@x-4,.@y+4,-5;
+			if(unitexists(.@id[2]) == true)
+				unitskillusepos .@id[2],5227,5,.@x+4,.@y-4,-5;
+			if(unitexists(.@id[3]) == true)
+				unitskillusepos .@id[3],5227,5,.@x-4,.@y-4,-5;
+		sleep 3000;
+		break;
+	case 4: //
+		unittalk 'BossID, "Burn it!";
+		sleep 1000;
+		monster .@map$,.@x,.@y,"--ja--",3095,1,.@label$;
+		.@id[0] = $@mobid[0];
+			callfunc "boss_skill",.@id[0],'boss_state_4;			
+		monster .@map$,.@x,.@y,"--ja--",3095,1,.@label$;
+		.@id[1] = $@mobid[0];
+			callfunc "boss_skill",.@id[1],'boss_state_4;			
+		monster .@map$,.@x,.@y,"--ja--",3095,1,.@label$;
+		.@id[2] = $@mobid[0];
+			callfunc "boss_skill",.@id[2],'boss_state_4;			
+		monster .@map$,.@x,.@y,"--ja--",3095,1,.@label$;
+		.@id[3] = $@mobid[0];
+			callfunc "boss_skill",.@id[3],'boss_state_4;			
+		sleep 500;
+		for(.@i = 0; .@i < 8; .@i++){
+			if(unitexists(.@id[0]) == true)
+				unitskillusepos .@id[0],18,5,.@x+(.@i+1)*2,.@y+(.@i+1)*2,-5;
+			if(unitexists(.@id[1]) == true)                    
+				unitskillusepos .@id[1],18,5,.@x+(.@i+1)*2,.@y-(.@i+1)*2,-5;
+			if(unitexists(.@id[2]) == true)                    
+				unitskillusepos .@id[2],18,5,.@x-(.@i+1)*2,.@y-(.@i+1)*2,-5;
+			if(unitexists(.@id[3]) == true)                    
+				unitskillusepos .@id[3],18,5,.@x-(.@i+1)*2,.@y+(.@i+1)*2,-5;
+			sleep 10;
+		}
+		sleep 5000;
+		break;
+	case 5: 
+	unittalk 'BossID, "Fall before the stars!";		
+		sleep 1000;
+		.@k=0;
+		for(.@i = 0; .@i < 5; .@i++){
+		
+			for(.@j = 0; .@j < 5; .@j++){
+				monster .@map$,.@x-9+.@j*6,.@y+9-.@i*6,"--ja--",3095,1,.@label$;	
+					.@jj=.@k++;
+				.@id[.@jj] = $@mobid[0];
+			callfunc "boss_skill",.@id[.@jj],'boss_state_4;						
+			}
+		}
+	
+		.@k=0;
+		sleep 500;
+		for(.@i = 0; .@i < 5; .@i++) {
+		
+			for(.@j = 0; .@j < 5; .@j++){
+				if(unitexists(.@id[.@i]) == true){
+				.@dd=.@k++;
+				unitskillusepos .@id[.@dd],483,5,.@x-9+.@j*6,.@y+9-.@i*6,-5;
+				}
+			}
+		}
+		sleep 3000;
+		break;
+	case 6:
+		donpcevent instance_npcname("#DeathProjection")+"::OnEnable";
+		break;		
+	}
+		if(rand(5)==0){
+
+			// Grid attack pattern
+			sleep 1000;
+			.@k=0;
+			for(.@i = 0; .@i < 5; .@i++){
+				
+				for(.@j = 0; .@j < 5; .@j++){
+					monster .@map$,.@x-9+.@j*6,.@y+9-.@i*6,"--ja--",3095,1;					
+					.@id[.@k++] = $@mobid[0];
+					
+				}
+			}
+			
+			
+			
+			for(.@i = 0; .@i < getarraysize(.@id);.@i++) {
+				if(unitexists(.@id[.@i])){
+				setunitdata .@id[.@i], UMOB_DMGIMMUNE, 1;
+				setunitdata .@id[.@i], UMOB_CLASS, 139;
+				}
+			}
+			.@k=0;
+			sleep 500;
+			for(.@i = 0; .@i < 5; .@i++) {
+				
+				for(.@j = 0; .@j < 5; .@j++){
+					if(unitexists(.@id[.@i]) == true)
+						unitskillusepos .@id[.@k++],483,5,.@x-9+.@j*6,.@y+9-.@i*6,-5;
+				}
+			}
+			sleep 3000;
+			for(set .@i,0;.@i < getarraysize(.@id);set .@i,.@i+1) {
+				if(unitexists(.@id[.@i]))
+				if (unitexists(.@id[.@i])) unitkill .@id[.@i];
+			}
+	
+	
+	}
+	
+	sleep 1000;
+	for(set .@i,0;.@i < getarraysize(.@id); set .@i,.@i+1) {
+		if(unitexists(.@id[.@i]))
+		if (unitexists(.@id[.@i])) unitkill .@id[.@i];
+	}
+	if(!'bossskill)
+		initnpctimer;
+	end;
+	}
+	end;	
+OnSkillunit:
+	end;	
+}
+
+
+3@ch_t,0,0,3	script	#def_mob_timer	139,{
+end;
+OnEnable:
+	initnpctimer;
+	end;
+OnTimer10000:
+	if('bull_stop)end;
+	setunitdata 'BossID,UMOB_DAMAGETAKEN,1;
+	
+	mapannounce 'map_3$, "Star Souls have appeared throughout the area. Destroy them quickly. Betelgeuse's defense has greatly increased.",bc_map,"0x00ff00";
+	areamonster 'map_3$,126,64,185,148,"Star Soul",20995,3+'boss_state_4,instance_npcname(strnpcinfo(0))+"::OnSTARKILL";
+	stopnpctimer;
+	end;
+OnSTARKILL:	
+	if('bull_stop)end;
+	
+	set .@mob_dead_num,mobcount('map_3$,instance_npcname(strnpcinfo(0))+"::OnSTARKILL");
+	if (.@mob_dead_num < 1) {
+	mapannounce 'map_3$, "All Star Souls have been destroyed.",bc_map,"0x00ff00";
+		if('boss_floor_lv == 75){
+		setunitdata 'BossID,UMOB_DAMAGETAKEN,3;
+	}
+	else setunitdata 'BossID,UMOB_DAMAGETAKEN,15;
+	sleep 3000;
+	initnpctimer;
+	}
+	else {
+		mapannounce 'map_3$, "Star Souls remaining: [ "+.@mob_dead_num+" ]",bc_map,"0x00ff00";
+
+	}
+
+	end;
+
+}	
+	
+3@ch_t,0,0,3	script	#DeathProjection	139,{
+end;
+OnEnable:
+		set .@map$,instance_mapname(strnpcinfo(4));
+		getunitdata 'BossID, .@mob_data;
+		.@x = .@mob_data[UMOB_X];
+		.@y = .@mob_data[UMOB_Y];
+		unittalk 'BossID, "Betelgeuse: Taste death!";		
+		getareaunits(BL_PC,.@map$,.@x-19,.@y-19,.@x+19,.@y+19,.@player[0]);
+		
+		for(.@i = 0;.@i<getarraysize(.@player);.@i++)
+			unitskilluseid 'BossID,5214,5,.@player[.@i],-10;
+			end;
+}
+
+3@ch_t,2,2,4	script	#50bossarea	-1,{
+	end;
+OnEnable:
+	initnpctimer;
+	enablenpc instance_npcname(strnpcinfo(0));
+	set .outside,0;
+	set 'fail,0;
+	sleep 2000;
+	end;
+
+Onstoptime:
+	stopnpctimer;
+	end;
+
+OnTimer10000: // Check Betelgeuse's position every 10 seconds
+	getunitdata 'BossID,'amdaraisdata;
+	.@x = 'amdaraisdata[6];
+	.@y = 'amdaraisdata[7];
+	if (.@x < 150 || .@x > 165 || .@y > 102 || .@y <74){
+		set .outside,.outside + 1;
+		set .@map$,instance_mapname(strnpcinfo(4));
+		mapannounce .@map$, "Warning: Betelgeuse has left the central magic circle. Return him quickly, or the battle will reset.",bc_map,"0xA42D00";
+	}
+	else{
+		set .outside,0;
+	}
+	initnpctimer;
+	if (.outside >= 3){
+		set 'fail,1;
+	for(.@i=0;.@i<9;.@i++){
+		disablenpc instance_npcname("#FloatingIce"+.@i);	
+	}
+	
+	if('sum_pt>=600){
+		for(.@i=0;.@i<16;.@i++){
+			disablenpc instance_npcname("#FloatingIceA"+.@i);	
+		}
+	}
+
+		
+		donpcevent instance_npcname("#50bossarea")+"::Onstoptime";
+		donpcevent instance_npcname("#battle_BOSS")+"::Onstoptime";
+		if (unitexists('BossID)) unitkill 'BossID;
+
+		set 'bossskill , 1;
+		'bosskilled=0;	
+		'bull_stop=1;	
+		'iceeffect=0;
+		'fireeffect=0;	
+		killmonsterall 'map_3$;
+		stopnpctimer instance_npcname("#def_mob_timer");		
+		stopnpctimer;
+		stopnpctimer instance_npcname("#heal_boss");
+		detachnpctimer;
+		set .@map$,instance_mapname(strnpcinfo(4));
+		mapannounce .@map$, "Betelgeuse: It seems you are not qualified to challenge me.",bc_map,"0xFF3333";
+		sleep 10000; // Delay before restarting the encounter
+		hideoffnpc instance_npcname("Betelgeuse");		
+	}
+	end;
+
+}
+
+
+
+
+	
+
+3@ch_t,0,0,0	script	#AstrologicalDeathDetection	-1,{
+end;
+OnEnable:
+	initnpctimer;
+	end;
+OnTimer1000:
+	if('bossskill==1){
+		stopnpctimer;
+		end;
+	}
+			addrid(4,0,130,60,180,160);
+			if(Hp<2){
+
+				setunitdata 'BossID,UMOB_DMGIMMUNE,true;
+				mapannounce 'map_3$,"Revive all fallen party members. Betelgeuse will remain invincible until everyone is alive.",bc_map,"0x00ff99";	
+				stopnpctimer;
+				initnpctimer;
+
+			}
+			else {
+				setunitdata 'BossID,UMOB_DMGIMMUNE,false;
+				stopnpctimer;
+				initnpctimer;
+			}
+		end;
+}
+
+
+
+
+
+3@ch_t,0,0,0	script	#talk_ctr	-1,{
+	end;
+OnEnable:
+	enablenpc instance_npcname(strnpcinfo(0));
+	initnpctimer;
+	end;
+OnTimer3000:
+	donpcevent instance_npcname("Leticia#102") + "::OnTalk0";
+	end;
+
+OnTimer6000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk1";
+	end;
+OnTimer9000:
+	donpcevent instance_npcname("Leticia#102") + "::OnTalk2";
+	end;
+OnTimer12000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk3";
+	end;
+OnTimer15000:
+	donpcevent instance_npcname("Leticia#102") + "::OnTalk4";
+	end;
+OnTimer18000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk5";
+	end;
+OnTimer21000:
+	donpcevent instance_npcname("Leticia#102") + "::OnTalk6";
+	end;
+OnTimer24000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk7";
+	end;
+OnTimer27000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk8";
+	end;
+OnTimer30000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk9";
+	end;
+OnTimer33000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk10";
+	end;
+OnTimer36000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk11";
+	end;
+OnTimer39000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk12";
+	end;
+OnTimer42000:
+	donpcevent instance_npcname("Leticia#102") + "::OnTalk13";
+	end;
+OnTimer45000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk14";
+	end;
+OnTimer48000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk15";
+	end;
+OnTimer51000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk16";
+	end;
+OnTimer54000:
+	donpcevent instance_npcname("Leticia#102") + "::OnTalk17";
+	end;
+OnTimer57000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk18";
+	end;
+OnTimer60000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk19";
+	end;
+OnTimer63000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk20";
+	end;
+OnTimer66000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk21";
+	end;
+OnTimer69000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk22";
+	end;
+OnTimer72000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk23";
+	end;
+OnTimer75000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk24";
+	end;	
+OnTimer78000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk25";
+	end;	
+OnTimer81000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk26";
+	end;	
+OnTimer84000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk27";
+	end;	
+OnTimer87000:
+	donpcevent instance_npcname("Oscar#102") + "::OnTalk28";
+	end;	
+OnTimer90000:
+	donpcevent instance_npcname("Leticia#102") + "::OnTalk29";
+	end;
+OnTimer93000:
+	donpcevent instance_npcname("Betelgeuse#102") + "::OnTalk30";
+	callfunc "#FinalAward";
+	end;		
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+end;
+}
+
+
+
+3@ch_t,157,88,4	script	Betelgeuse#102	20994,{
+	end;
+OnTalk1:
+	npctalk "Betelgeuse: Whenever I am in a bad mood, trouble seems to follow.";
+	end;
+OnTalk3:
+	npctalk "Betelgeuse: You would be better off staying quiet.";
+	end;	
+OnTalk5:
+	npctalk "Betelgeuse: That was not even amusing. You fought well, but you still have a long way to go.";
+	end;	
+OnTalk7:
+	npctalk "Betelgeuse: Is that something I need to know? I hate trouble.";
+	end;
+OnTalk8:
+	npctalk "Betelgeuse: Who is there? This presence... I have not felt it for hundreds of years.";
+	end;
+OnTalk10:
+	npctalk "Betelgeuse: Who? Who dares to call me by my nickname like that?";
+	end;
+OnTalk12:
+	npctalk "Betelgeuse: Hearing that name makes this body remember its fear. Even after all this time, I have not forgotten.";
+	end;	
+OnTalk15:
+	npctalk "Betelgeuse: Oscar? Why Oscar?";
+	end;
+OnTalk19:
+	npctalk "Betelgeuse: What more is there to say? I accept your terms.";
+	end;
+OnTalk21:
+	npctalk "Betelgeuse: I will do what I can. I will keep them from escaping.";
+	end;	
+OnTalk23:
+	npctalk "Betelgeuse: Very well. I accept, but I have one request.";
+	end;
+OnTalk25:
+	npctalk "Betelgeuse: May I challenge an adventurer from time to time?";
+	end;	
+OnTalk27:
+	npctalk "Betelgeuse: Excellent. I will enjoy fighting all of you.";
+	end;
+OnTalk30:
+	npctalk "Betelgeuse: The exit is just ahead.";
+	enablenpc instance_npcname("#leavewarp");
+	end;	
+	
+end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+3@ch_t,154,84,7	script	Oscar#102	4_ED_OSCAR,{
+end;
+OnTalk9:
+	npctalk "Oscar: So it really is you, Babe. We have not spoken in more than 400 years.";
+	end;
+OnTalk11:
+	npctalk "Oscar: After all this time, you still remember that nickname. I am touched.";
+	end;	
+OnTalk14:
+	npctalk "Oscar: It has been a long time, Babe. Now explain exactly why this tower is in ruins. We are not supposed to interfere with the human realm.";
+	end;	
+OnTalk16:
+	npctalk "Oscar: What? You made yourself the new master? It seems you caused quite a mess. Was this not once a place where monsters gathered?";
+	end;
+OnTalk18:
+	npctalk "Oscar: I will overlook this incident, but only if you accept my conditions.";
+	end;
+OnTalk20:
+	npctalk "Oscar: First, you must guard this place and stop the demons from escaping to the island or reaching the human village.";
+	end;
+OnTalk22:
+	npctalk "Oscar: Second, this is the homeland of the Mohelga people. Allow them to enter and hunt here as they once did. That is my final condition.";
+	end;
+OnTalk24:
+	npctalk "Oscar: Very well. Tell us your request.";
+	end;
+OnTalk26:
+	npctalk "Oscar: That is not mine to decide. An adventurer is standing here, so ask them directly.";
+	end;	
+OnTalk28:
+	npctalk "Oscar: It is time for me to leave. Until next time!";
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+
+end;
+
+
+
+OnInstanceInit:
+disablenpc instance_npcname(strnpcinfo(0));
+end;
+}
+
+3@ch_t,158,83,0	script	Leticia#102	4_4JOB_LETICIA,{
+end;
+OnTalk0:
+	npctalk "Leticia: So it was you. I should have known an unruly fool was behind this.";
+	end;
+OnTalk2:
+	npctalk "Leticia: That is right. Being ambushed and defeated by someone you looked down on must be humiliating.";
+	end;
+OnTalk4:
+	npctalk "Leticia: I mean, you already lost, you know.";
+	end;
+OnTalk6:
+	npctalk "Leticia: No one believes that excuse. Do you not realize who has arrived on this continent?";
+	end;	
+OnTalk13:
+	npctalk "Leticia: Stop making excuses and say what you mean.";
+	end;
+OnTalk15:
+	npctalk "Leticia: Betelgeuse came here and declared himself the new master because he had nowhere else to go.";
+	end;
+OnTalk17:
+	npctalk "Leticia: Oscar, are you really going to forgive Betelgeuse for what he did?";
+	end;
+OnTalk29:
+	npctalk "Leticia: Until next time.";
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+ 
+
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+3@ch_t,156,66,0	script	#leavewarp	45,2,2,{
+	end;
+OnTouch:
+	if(select("Exit the tower:Cancel")==2)end;
+	warp "alberta",216,77;	
+	end;
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+3@ch_t,149,81,5	script	#win_1	10405,{
+	hideonnpc instance_npcname(strnpcinfo(0));
+	getmapxy(.@map$,.@x,.@y,BL_NPC);
+	setarray .@k,0;
+	setarray .@k1,0;
+	setarray .@k2,0;
+	for(.@i= 0;.@i<'sum_pt/100+3;.@i++){
+	//next_dropitem_special -1,0,DROPEFFECT_BLUE_PILLAR;
+	makeitem rand(1000442,1000447),1,'map_3$,.@x+rand(-3,3),.@y+rand(-3,3);	
+	}
+
+	for(.@i= 0;.@i<'sum_pt/100+3;.@i++){
+		//next_dropitem_special -1,0,DROPEFFECT_BLUE_PILLAR;
+	makeitem rand(1000398,1000403),1,'map_3$,.@x+rand(-3,3),.@y+rand(-3,3);	
+	
+	}
+	
+	
+	// Rare headgear reward IDs
+	setarray .@head_id,400147,400148,400149;
+	
+	if('sum_pt/100>=4){
+				
+		for(.@i= 0;.@i<3;.@i++){
+			if(rand(1000)<10){
+					//next_dropitem_special -1,0,DROPEFFECT_BLUE_PILLAR;
+				makeitem .@head_id[.@i],1,'map_3$,.@x+rand(-3,3),.@y+rand(-3,3);	
+				}
+		}
+	
+	}
+
+	end;
+
+OnInstanceInit:
+	disablenpc instance_npcname(strnpcinfo(0));
+	end;
+}
+
+3@ch_t,152,81,4	duplicate(#win_1)	#win_2	10405
+3@ch_t,155,81,4	duplicate(#win_1)	#win_3	10405
+3@ch_t,158,81,4	duplicate(#win_1)	#win_4	10405
+3@ch_t,161,81,4	duplicate(#win_1)	#win_5	10405
+
+3@ch_t,149,76,4	duplicate(#win_1)	#win_6	10405
+3@ch_t,152,76,4	duplicate(#win_1)	#win_7	10405
+3@ch_t,155,76,4	duplicate(#win_1)	#win_8	10405
+3@ch_t,158,76,4	duplicate(#win_1)	#win_9	10405
+3@ch_t,161,76,4	duplicate(#win_1)	#win_10	10405
+
+3@ch_t,155,85,4	duplicate(#win_1)	#win_11	10403 

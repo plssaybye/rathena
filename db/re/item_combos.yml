@@ -7438,8 +7438,8 @@ Body:
           - Toast_C    # 5391
           - Amistr_Cap    # 5766
     Script: |
-      .@r = getequiprefinerycnt(EQI_HEAD_TOP);
       bonus bMaxHP,100;
+      .@r = getrefine();
       if (.@r >= 7) {
          bonus bMaxHP,100;
          if (.@r >= 9) {
@@ -20870,8 +20870,8 @@ Body:
           - Isgard_2_Assassin2   # 312313
           - Ice_C_Orb_War2   # 312064
       - Combo:
-          - aegis_300646   # 300646
-          - aegis_300644   # 300644
+          - Encroached_Dimik_Card   # 300646
+          - Encroached_Recon_Robot_Card   # 300644
     Script: |
       bonus bShortAtkRate,8;
   - Combos:
@@ -22169,7 +22169,7 @@ Body:
           - Tatenasi_Armor    # 15136
           - Novus__Card    # 4382
     Script: |
-      .@r = getequiprefinerycnt(EQI_ARMOR);
+      .@r = getrefine();
       if (.@r == 5) {
          bonus bDefEle,Ele_Earth;
       }
@@ -30958,8 +30958,8 @@ Body:
     Script: |
       bonus2 bResEff,Eff_Confusion,10000;
       skill "AM_CP_HELM",5;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_CP_HELM;
+    UnEquipScript: |
+      sc_end SC_CP_HELM;
   - Combos:
       - Combo:
           - ILL_Kraken_Card    # 300151
@@ -33374,8 +33374,8 @@ Body:
       bonus2 bSkillCooldown,"WL_TELEKINESIS_INTENSE",-120000;
       bonus2 bSkillAtk,"WL_CRIMSONROCK",BaseLevel/3;
       bonus2 bSkillAtk,"WL_SOULEXPANSION",BaseLevel/3;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_TELEKINESIS_INTENSE;
+    UnEquipScript: |
+      sc_end SC_TELEKINESIS_INTENSE;
   - Combos:
       - Combo:
           - Noblesse_oblige    # 490206
@@ -33405,8 +33405,8 @@ Body:
     Script: |
       skill "RA_UNLIMIT",5;
       bonus2 bSkillAtk,"WM_SEVERE_RAINSTORM_MELEE",BaseLevel/2;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - CannonConverter_TW    # 32259
@@ -33451,8 +33451,8 @@ Body:
           - Isgard_2_Assassin2   # 312313
           - Ice_C_Orb_Ran2   # 312065
       - Combo:
-          - aegis_300646   # 300646
-          - aegis_300637   # 300637
+          - Encroached_Dimik_Card   # 300646
+          - Fire_Ring_Card   # 300637
     Script: |
       bonus bLongAtkRate,8;
   - Combos:
@@ -34729,8 +34729,8 @@ Body:
       .@r = getequiprefinerycnt(EQI_GARMENT);
       if (eaclass()&EAJL_THIRD && BaseJob == Job_Hunter)
          bonus2 bSkillCooldown,"RA_UNLIMIT",-18000;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - aegis_29725    # 29725
@@ -35035,8 +35035,8 @@ Body:
       .@r = getequiprefinerycnt(EQI_HEAD_TOP);
       if (eaclass()&EAJL_THIRD && BaseJob == Job_Wizard)
          bonus2 bSkillCooldown,"WL_TELEKINESIS_INTENSE",-8000*.@r;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_TELEKINESIS_INTENSE;
+    UnEquipScript: |
+      sc_end  SC_TELEKINESIS_INTENSE;
   - Combos:
       - Combo:
           - aegis_29725    # 29725
@@ -35070,8 +35070,8 @@ Body:
          bonus bMatkRate,15;
          bonus2 bSkillCooldown,"WL_TELEKINESIS_INTENSE",-75000;
       }
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_TELEKINESIS_INTENSE;
+    UnEquipScript: |
+      sc_end SC_TELEKINESIS_INTENSE;
   - Combos:
       - Combo:
           - aegis_29725    # 29725
@@ -37919,8 +37919,8 @@ Body:
     Script: |
       bonus2 bAddEle,Ele_All,15;
       bonus2 bSkillCooldown,"RA_UNLIMIT",-45000;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Water_Sprits_Armor    # 2346
@@ -40081,8 +40081,8 @@ Body:
           - aegis_311439    # 311439
     Script: |
       skill "RA_CAMOUFLAGE",5;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_CAMOUFLAGE;
+    UnEquipScript: |
+      sc_end SC_CAMOUFLAGE;
   - Combos:
       - Combo:
           - Bone_Detale_Card    # 300021
@@ -42604,7 +42604,7 @@ Body:
           - Cape_Of_Ancient_Lord_    # 2525
           - Robe_Of_Flattery    # 15146
     Script: |
-      .@r = getequiprefinerycnt(EQI_ARMOR);
+      .@r = getrefine();
       bonus bMaxSPrate,10+.@r;
       bonus bFlee,10+.@r;
   - Combos:
@@ -48243,8 +48243,8 @@ Body:
     Script: |
       bonus2 bSkillCooldown,"WL_CRIMSONROCK",-100;
       bonus2 bSkillCooldown,"WL_TELEKINESIS_INTENSE",-185000;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_TELEKINESIS_INTENSE;
+    UnEquipScript: |
+      sc_end SC_TELEKINESIS_INTENSE;
   - Combos:
       - Combo:
           - Hero    # 29509
@@ -48252,8 +48252,8 @@ Body:
     Script: |
       bonus2 bSkillCooldown,"RA_ARROWSTORM",-200;
       bonus2 bSkillCooldown,"RA_UNLIMIT",-240000;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Hero    # 29509
@@ -48309,8 +48309,8 @@ Body:
           - aegis_312841    # 312841
     Script: |
       autobonus3 "{}",30,100,"SC_TRIANGLESHOT","{ sc_start SC_UNLIMIT,20000,5; }";
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Hero    # 29509
@@ -48714,8 +48714,8 @@ Body:
           - Shield_Furious   # 460072
           - Lance_Furious   # 530058
       - Combo:
-          - aegis_300665   # 300665
-          - aegis_300661   # 300661
+          - Abyss_Commander_Card   # 300665
+          - Bloody_Slasher_Card   # 300661
     Script: |
       bonus2 bAddEle,Ele_All,5;
   - Combos:
@@ -48726,8 +48726,8 @@ Body:
           - Gaebolg_Earring   # 490509
           - Gaebolg_Necklace   # 490510
       - Combo:
-          - aegis_300649   # 300649
-          - aegis_300652   # 300652
+          - Tulip_Card   # 300649
+          - Lobelia_Card   # 300652
     Script: |
       bonus bDelayrate,-5;
       bonus bVariableCastrate,-10;
@@ -49453,8 +49453,8 @@ Body:
          bonus2 bSkillUseSPrate,"WM_SEVERE_RAINSTORM",60;
          bonus2 bSkillCooldown,"WM_SEVERE_RAINSTORM",-2000;
       }
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Old_Camo_RabbitHood    # 18984
@@ -50592,8 +50592,8 @@ Body:
           - aegis_313318    # 313318
     Script: |
       bonus2 bSkillCooldown,"WL_TELEKINESIS_INTENSE",-75000;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_TELEKINESIS_INTENSE;
+    UnEquipScript: |
+      sc_end SC_TELEKINESIS_INTENSE;
   - Combos:
       - Combo:
           - Tendrilion_Card    # 4463
@@ -50708,8 +50708,8 @@ Body:
     Script: |
       if ((eaclass()&EAJL_FOURTH) && (BaseJob == Job_Bard || BaseJob == Job_Dancer))
          skill "RA_UNLIMIT",5;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Hero    # 29509
@@ -50734,8 +50734,8 @@ Body:
           - aegis_313301    # 313301
     Script: |
       bonus2 bSkillCooldown,"RA_UNLIMIT",-60000;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Hero    # 29509
@@ -50787,8 +50787,8 @@ Body:
     Script: |
       if (eaclass()&EAJL_FOURTH && BaseJob == Job_Rogue)
          skill "RA_UNLIMIT",5;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Release_Of_Magic    # 29371
@@ -51724,8 +51724,8 @@ Body:
     Script: |
       autobonus3 "{}",50,100,"WH_HAWKBOOMERANG","{ sc_start SC_UNLIMIT,20000,5; }";
       autobonus3 "{}",50,100,"WH_HAWKRUSH","{ sc_start SC_UNLIMIT,20000,5; }";
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Release_Of_Magic    # 29371
@@ -51980,8 +51980,8 @@ Body:
       bonus bNoCastCancel;
       bonus5 bAutoSpell,"NPC_WIDESLEEP",2,50,BF_MAGIC,1;
       bonus5 bAutoSpell,"RA_UNLIMIT",3,50,BF_WEAPON,0;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Grand_Pere_Card    # 27106
@@ -52446,8 +52446,8 @@ Body:
     Script: |
       bonus2 bAddSize,Size_All,25;
       bonus2 bSkillCooldown,"RK_IGNITIONBREAK",-1000;
-#   UnEquipScript: |     # TODO: field not supported
-#     heal 0,-2000;
+    UnEquipScript: |
+      heal 0,-2000;
   - Combos:
       - Combo:
           - Real_Katrinn_Card    # 4686
@@ -52455,8 +52455,8 @@ Body:
     Script: |
       bonus2 bMagicAddSize,Size_All,25;
       bonus2 bSkillCooldown,"WL_CRIMSONROCK",-1500;
-#   UnEquipScript: |     # TODO: field not supported
-#     heal 0,-2000;
+    UnEquipScript: |
+      heal 0,-2000;
   - Combos:
       - Combo:
           - Real_Magaleta_Card    # 4685
@@ -52464,8 +52464,8 @@ Body:
     Script: |
       bonus2 bMagicAddSize,Size_All,25;
       bonus2 bSkillCooldown,"AB_ADORAMUS",-1000;
-#   UnEquipScript: |     # TODO: field not supported
-#     heal 0,-2000;
+    UnEquipScript: |
+      heal 0,-2000;
   - Combos:
       - Combo:
           - Real_Eremes_Card    # 4684
@@ -52473,8 +52473,8 @@ Body:
     Script: |
       bonus2 bAddSize,Size_All,25;
       bonus2 bSkillCooldown,"GC_DARKCROW",-10000;
-#   UnEquipScript: |     # TODO: field not supported
-#     heal 0,-2000;
+    UnEquipScript: |
+      heal 0,-2000;
   - Combos:
       - Combo:
           - Real_Shecil_Card    # 4687
@@ -52482,8 +52482,8 @@ Body:
     Script: |
       bonus2 bAddSize,Size_All,25;
       bonus2 bSkillCooldown,"RA_ARROWSTORM",-1500;
-#   UnEquipScript: |     # TODO: field not supported
-#     heal 0,-2000;
+    UnEquipScript: |
+      heal 0,-2000;
   - Combos:
       - Combo:
           - Real_Harword_Card    # 4688
@@ -52491,8 +52491,8 @@ Body:
     Script: |
       bonus2 bAddSize,Size_All,25;
       bonus2 bSkillCooldown,"NC_AXETORNADO",-2000;
-#   UnEquipScript: |     # TODO: field not supported
-#     heal 0,-2000;
+    UnEquipScript: |
+      heal 0,-2000;
   - Combos:
       - Combo:
           - Raven_Of_Tomb    # 410136
@@ -52556,8 +52556,8 @@ Body:
       bonus2 bSubEle,Ele_All,30;
       bonus2 bAddRace,RC_All,4*(.@r/2);
       bonus2 bSkillAtk,"SC_TRIANGLESHOT",10*(.@r/2);
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Old_Driver_Band_R    # 18973
@@ -56090,8 +56090,8 @@ Body:
       bonus bAspd,1;
       bonus5 bAutoSpell,"RA_UNLIMIT",1,20,BF_LONG,0;
       bonus2 bSkillAtk,"ASC_BREAKER",10*(getequiprefinerycnt(EQI_HAND_R)/3);
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Mercenary_Ring_A    # 28425
@@ -56695,8 +56695,8 @@ Body:
       bonus bNoCastCancel;
       bonus5 bAutoSpell,"NPC_WIDESLEEP",2,50,BF_MAGIC,1;
       bonus5 bAutoSpell,"RA_UNLIMIT",3,50,BF_LONG,0;
-#   UnEquipScript: |     # TODO: field not supported
-#     sc_end SC_UNLIMIT;
+    UnEquipScript: |
+      sc_end SC_UNLIMIT;
   - Combos:
       - Combo:
           - Thanos_Dagger    # 13093
@@ -57706,8 +57706,8 @@ Body:
       bonus bAspdRate,.@r;
   - Combos:
       - Combo:
-          - aegis_300645   # 300645
-          - aegis_300641   # 300641
+          - Encroached_Repair_Robot_Card   # 300645
+          - Big_Eye_Card   # 300641
     Script: |
       bonus2 bMagicAtkEle,Ele_Undead,8;
       bonus2 bMagicAtkEle,Ele_Fire,8;
@@ -57718,8 +57718,8 @@ Body:
       bonus2 bMagicAtkEle,Ele_Dark,8;
   - Combos:
       - Combo:
-          - aegis_300645   # 300645
-          - aegis_300643   # 300643
+          - Encroached_Repair_Robot_Card   # 300645
+          - Polluted_Silk_Snail_Card   # 300643
     Script: |
       bonus2 bMagicAtkEle,Ele_Neutral,8;
       bonus2 bMagicAtkEle,Ele_Fire,8;
@@ -57730,44 +57730,44 @@ Body:
       bonus2 bMagicAtkEle,Ele_Dark,8;
   - Combos:
       - Combo:
-          - aegis_300650   # 300650
-          - aegis_300653   # 300653
+          - Calendula_Card   # 300650
+          - Myosotis_Card   # 300653
       - Combo:
-          - aegis_300651   # 300651
-          - aegis_300654   # 300654
+          - Scabiosa_Card   # 300651
+          - Anemone_Card   # 300654
     Script: |
       bonus bCritAtkRate,10;
       bonus bCRate,2;
   - Combos:
       - Combo:
-          - aegis_300659   # 300659
-          - aegis_300661   # 300661
+          - Toxit_Card   # 300659
+          - Bloody_Slasher_Card   # 300661
     Script: |
       bonus2 bAddClass,Class_Boss,7;
       bonus2 bAddClass,Class_Normal,7;
   - Combos:
       - Combo:
-          - aegis_300660   # 300660
-          - aegis_300662   # 300662
+          - Lunarina_Card   # 300660
+          - Shadiest_Card   # 300662
     Script: |
       bonus2 bMagicAddClass,Class_Normal,4;
       bonus2 bMagicAddClass,Class_Boss,4;
   - Combos:
       - Combo:
-          - aegis_300665   # 300665
-          - aegis_300659   # 300659
+          - Abyss_Commander_Card   # 300665
+          - Toxit_Card   # 300659
     Script: |
       bonus2 bAddSize,Size_All,8;
   - Combos:
       - Combo:
-          - aegis_300665   # 300665
-          - aegis_300660   # 300660
+          - Abyss_Commander_Card   # 300665
+          - Lunarina_Card   # 300660
     Script: |
       bonus2 bMagicAddEle,Ele_All,5;
   - Combos:
       - Combo:
-          - aegis_300665   # 300665
-          - aegis_300662   # 300662
+          - Abyss_Commander_Card   # 300665
+          - Shadiest_Card   # 300662
     Script: |
       bonus2 bMagicAddSize,Size_All,8;
   - Combos:

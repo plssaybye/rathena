@@ -71,3 +71,14 @@ c_tower3_,0,0	monster	Time Keeper	2918,2,5000
 c_tower3_,0,0	monster	Owl Viscount	2921,3,5000,1800000
 c_tower3_,0,0	monster	Owl Marquis	2923,3,5000,5000
 c_tower3_,0,0,0,0	boss_monster	Time Holder	3074,1,7200000,0,0
+
+
+//==================================================
+// c_tower1 - Clock Tower 1f
+//==================================================
+clock_01,0,0	monster	Sieglouse	20179,100,5000
+clock_01,0,0	monster	Erzsebet	20176,130,5000
+clock_01,0,0	monster	Extra Joker	20175,75,5000
+clock_01,0,0	monster	Jennifer	20177,95,5000
+clock_01,0,0	monster	General Orc	20178,115,5000
+clock_01,0,0,0,0	boss_monster	Goblin King	20118,1,7200000,0,0
